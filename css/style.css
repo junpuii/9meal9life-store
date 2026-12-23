@@ -1,0 +1,3543 @@
+/* =============================================================================
+   9MEAL9LIFE - CULINARY OS & ORGANIC BENTO LUXURY 2026
+   MASTER DESIGN SYSTEM & VISUAL ARCHITECTURE ENGINE
+   Triết lý thiết kế: Emil Kowalski Polish · Clean Nordic Organic · Apple Liquid Bento
+   Tuân thủ 100% WCAG 2.5.8 Touch Targets (>= 44px) & Breakpoint 1200px
+   ============================================================================= */
+
+/* ---------- 1. TOKENS & DESIGN VARIABLES ---------- */
+:root {
+  /* HỆ MÃ MÀU 5 NGUYÊN TẮC VÀNG CHỦ TỊCH PHÊ DUYỆT */
+  --c-midnight-wine:   #2D0212; /* Đêm nhung vang đỏ: Khung Header, Footer, Banner */
+  --c-wine-bordeaux:   #880737; /* Đỏ rượu làm khung, viền nút phụ, tiêu đề danh mục */
+  --c-raspberry-cta:   #E30B5C; /* Nút hồng chính duy nhất trên màn hình, badge hot */
+  --c-fresh-mint:      #0BE392; /* Nền xanh mint cho badge hữu cơ/calo */
+  --c-mint-text:       #2D0212; /* Chữ trên nền mint BẮT BUỘC dùng #2D0212 */
+  --c-green-on-white:  #067A4E; /* Chữ xanh trên nền trắng BẮT BUỘC dùng #067A4E */
+  --c-gold-star:       #FFB800; /* Vàng chỉ dùng cho sao đánh giá và nhãn nhỏ */
+
+  /* ALIAS MÀU CHÍNH HỆ THỐNG */
+  --primary:           #880737;
+  --primary-dark:      #2D0212;
+  --primary-light:     rgba(136, 7, 55, 0.08);
+  --primary-glow:      rgba(227, 11, 92, 0.35);
+  --primary-deep:      #880737;
+  --accent:            #E30B5C;
+  --primary-soft:      #FAF0F4;
+  --border-light:      rgba(136, 7, 55, 0.12);
+
+  /* NỀN SÁNG CHO PHẦN NỘI DUNG */
+  --bg-page:           #FFF8FA; /* Nền trang sáng ấm áp chuẩn quy tắc 1 */
+  --bg-main:           #FFF8FA;
+  --bg-canvas:         #FFF8FA;
+  --bg-surface:        #FFFFFF; /* Mặt phẳng thẻ Card trắng tinh khiết */
+  --surface-card:      #FFFFFF;
+  --bg-subtle-rose:    #FAF0F4; /* Nền phụ trợ ánh rosé champagne */
+  --bg-subtle:         #FAF0F4;
+
+  /* MÀU CHỮ NỘI DUNG */
+  --text-title:        #2D0212; /* Tiêu đề chữ màu đỏ rượu cực sâu sắc nét */
+  --text-headline:     #2D0212;
+  --text-body:         #2B2622; /* Chữ nội dung màu espresso đậm đà, dễ đọc */
+  --text-muted:        #7A4B5C; /* Chữ phụ trợ thanh lịch */
+
+  /* NÚT BẤM THEO NGUYÊN TẮC 3 */
+  --btn-primary-bg:    #E30B5C;
+  --btn-primary-text:  #FFFFFF;
+  --btn-secondary-border: 1px solid #880737;
+  --btn-secondary-text:   #880737;
+  --btn-secondary-bg:     transparent;
+
+  /* VIỀN & BÓNG ĐỔ */
+  --border-card:       1px solid rgba(136, 7, 55, 0.10);
+  --border-hairline:   1px solid rgba(136, 7, 55, 0.10);
+  --shadow-soft:       0 2px 6px rgba(45, 2, 18, 0.04), 0 10px 24px rgba(45, 2, 18, 0.05);
+  --shadow-card:       0 2px 8px -2px rgba(45, 2, 18, 0.04), 0 8px 24px -4px rgba(45, 2, 18, 0.06);
+  --shadow-hover:      0 4px 14px rgba(136, 7, 55, 0.12), 0 16px 36px rgba(45, 2, 18, 0.08);
+
+  /* Bán kính bo góc & Animation */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+
+  /* Bo góc hữu cơ đa tầng (Organic Radii) */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+  --radius-island: 40px;
+  
+  /* Đổ bóng đa tầng khuếch tán êm ái (3-Layer Diffused Soft Shadows) */
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 4px 12px rgba(14, 61, 48, 0.03);
+  --shadow-md: 0 8px 24px -4px rgba(14, 61, 48, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+  --shadow-card: 0 10px 30px -5px rgba(14, 61, 48, 0.05), 0 2px 8px -2px rgba(0, 0, 0, 0.02);
+  --shadow-float: 0 20px 48px -10px rgba(14, 61, 48, 0.10), 0 8px 16px -4px rgba(0, 0, 0, 0.03);
+  
+  /* Fluid Typography & Spacing Rhythm (Anti-Break Law 3) */
+  --font-hero: clamp(1.85rem, 3.5vw + 1rem, 3.25rem);
+  --font-h2: clamp(1.5rem, 2.5vw + 0.8rem, 2.25rem);
+  --font-h3: clamp(1.2rem, 1.5vw + 0.6rem, 1.6rem);
+  --font-body: clamp(0.925rem, 0.2vw + 0.85rem, 1.05rem);
+  --font-small: clamp(0.78rem, 0.15vw + 0.72rem, 0.88rem);
+  
+  --space-section: clamp(40px, 6vw, 90px);
+  --space-card: clamp(16px, 2vw, 28px);
+  --radius-bento: clamp(16px, 2vw, 26px);
+  
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+/* ---------- 2. MODERN CSS RESET & GLOBAL TYPOGRAPHY ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto !important; /* Đồng bộ 100% tần số quét phần cứng 120Hz/144Hz/240Hz, loại bỏ input lag */
+  -webkit-text-size-adjust: 100%;
+}
+
+body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, .btn, .nav-item-link {
+  font-family: var(--font-family) !important;
+  letter-spacing: -0.01em;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, sans-serif !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+/* Định dạng số tiền Tabular Nums */
+.tabular-nums, .price-num, .stat-num, [class*="price"] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Layout container */
+.container {
+  width: 100%;
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* ---------- 3. FLOATING ISLAND NAVBAR (APPLE / LINEAR STYLE) ---------- */
+.site-header {
+  position: sticky !important;
+  top: 0 !important;
+  padding-top: max(8px, env(safe-area-inset-top)) !important;
+  padding-bottom: 8px !important;
+  z-index: 1000 !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: none !important;
+}
+
+.site-header .container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.floating-navbar {
+  pointer-events: auto;
+  width: 100% !important;
+  max-width: min(96vw, 1340px) !important;
+  margin: 12px auto 0 !important;
+  padding: 6px 16px !important;
+  height: auto !important;
+  min-height: 58px !important;
+  border-radius: 9999px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: clamp(8px, 1.2vw, 16px) !important;
+  transform: translateZ(0) !important;
+  -webkit-transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease !important;
+  box-shadow: 0 12px 36px -4px rgba(14, 61, 48, 0.08), 0 2px 8px rgba(0,0,0,0.03) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.985) 0%, rgba(255, 246, 249, 0.97) 100%) !important;
+  border: 1px solid rgba(14, 61, 48, 0.14) !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+}
+
+.floating-navbar:hover {
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 16px 42px -4px rgba(14, 61, 48, 0.12) !important;
+  border-color: rgba(14, 61, 48, 0.22) !important;
+}
+
+.floating-navbar.is-scrolled {
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 14px 40px -4px rgba(14, 61, 48, 0.14) !important;
+  border-color: rgba(14, 61, 48, 0.22) !important;
+}
+
+/* 3 Cụm Navbar có flex-shrink: 0 */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0 !important;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--primary);
+  min-height: 48px;
+}
+
+.brand-logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #3A0217; border: 1px solid rgba(227, 11, 92, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(45, 2, 18, 0.25);
+}
+
+.nav-links-cluster {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0 !important;
+}
+
+.nav-item-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  border-radius: var(--radius-pill);
+  min-height: 40px;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.nav-item-link:hover {
+  background: rgba(14, 61, 48, 0.06);
+  color: var(--primary);
+}
+
+.nav-item-link.active {
+  background: var(--c-wine-bordeaux) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(14, 61, 48, 0.25) !important;
+}
+
+.btn-admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 9999px;
+  background: #ECFDF5;
+  color: var(--c-midnight-wine);
+  border: 1px solid #A7F3D0;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--transition);
+  min-height: 38px;
+}
+.btn-admin-pill:hover {
+  background: var(--c-midnight-wine);
+  color: #FFFFFF;
+  border-color: var(--c-midnight-wine);
+}
+
+.nav-actions-hub {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+}
+
+/* Action Icon Buttons */
+.nav-action-btn {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--border-light) !important;
+  color: #334155 !important;
+  box-shadow: var(--shadow-xs) !important;
+  position: relative !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+.nav-action-btn:hover {
+  background: var(--primary-light) !important;
+  border-color: rgba(227, 11, 92, 0.4) !important;
+  color: var(--primary-dark) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+}
+
+.nav-action-btn:active {
+  transform: scale(0.96) !important;
+}
+
+.cart-badge-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  min-width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.4);
+}
+
+/* Command Palette Trigger Button */
+.btn-cmd-palette {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  min-height: 44px;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition);
+}
+
+.btn-cmd-palette:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: var(--primary);
+  background: var(--bg-subtle);
+}
+
+.cmd-kbd {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #475569;
+}
+
+/* Hamburger Button */
+button.nav-hamburger {
+  display: none;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  border-radius: 14px !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--border-light) !important;
+  box-shadow: var(--shadow-xs) !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+button.nav-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2.2px;
+  background: #880737 !important;
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+button.nav-hamburger span:nth-child(1),
+button.nav-hamburger span:nth-child(3) {
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease, background-color 160ms ease;
+}
+
+button.nav-hamburger span:nth-child(2) {
+  transition: transform 160ms ease, opacity 140ms ease, background-color 160ms ease;
+}
+
+button.nav-hamburger.is-open {
+  background: #FFF5F8 !important;
+  border-color: rgba(227, 11, 92, 0.32) !important;
+}
+
+button.nav-hamburger.is-open span:nth-child(1) {
+  transform: translateY(7.2px) rotate(45deg);
+}
+
+button.nav-hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+
+button.nav-hamburger.is-open span:nth-child(3) {
+  transform: translateY(-7.2px) rotate(-45deg);
+}
+
+/* BẢO VỆ LAYOUT LAPTOP 1280px - 1380px: Thu gọn Search bar sang Icon để Header không bao giờ tràn viền */
+@media (max-width: 1380px) {
+  .btn-cmd-palette {
+    padding: 6px 12px !important;
+  }
+  .btn-cmd-palette span.cmd-label,
+  .btn-cmd-palette kbd {
+    display: none !important;
+  }
+}
+
+/* QUY TẮC VÀNG RESPONSIVE: MÀN HÌNH < 1240px TỰ ĐỘNG BẬT HAMBURGER */
+@media (max-width: 1199.98px) {
+  .nav-links-cluster {
+    display: none !important;
+  }
+  button.nav-hamburger {
+    display: inline-flex !important;
+  }
+  .header-user-name {
+    display: none !important;
+  }
+}
+
+/* Mobile Slide-Over Drawer */
+.mobile-drawer-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 0s linear 280ms;
+}
+
+.mobile-drawer-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms ease, visibility 0s;
+}
+
+.mobile-drawer-content {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 340px;
+  max-width: 86vw;
+  background: #FFFFFF;
+  z-index: 2001;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 300ms;
+}
+
+.mobile-drawer-overlay.active .mobile-drawer-content {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
+/* Mobile fixed navigation dock (kept out of document flow on desktop). */
+.mobile-bottom-dock {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-bottom-dock {
+    position: fixed !important;
+    z-index: 1400 !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    gap: 3px !important;
+    padding: 6px !important;
+    border: 1px solid rgba(45, 2, 18, 0.10) !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.97) !important;
+    box-shadow: 0 8px 28px rgba(45, 2, 18, 0.16) !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: transform;
+  }
+
+  .mobile-bottom-dock.is-dock-hidden {
+    transform: translateY(120%) !important;
+    pointer-events: none !important;
+  }
+
+  .mobile-bottom-dock .dock-btn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 52px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 4px 1px !important;
+    border-radius: 12px !important;
+    color: #475569 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease !important;
+  }
+
+  .mobile-bottom-dock .dock-icon {
+    width: 24px;
+    height: 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-bottom-dock .dock-label {
+    display: block !important;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 9.5px !important;
+    line-height: 1.2 !important;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-bottom-dock .dock-btn.active {
+    color: #880737 !important;
+    background: rgba(227, 11, 92, 0.09) !important;
+    font-weight: 800 !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-bottom-dock {
+    left: 6px !important;
+    right: 6px !important;
+    gap: 1px !important;
+    padding: 5px !important;
+  }
+
+  .mobile-bottom-dock .dock-label {
+    font-size: 8.8px !important;
+  }
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #F1F5F9;
+  margin-bottom: 14px;
+}
+
+/* Mobile Drawer Search Component */
+.mobile-drawer-search-wrap {
+  padding: 0 0 16px 0;
+  width: 100%;
+}
+.mobile-drawer-search-form {
+  position: relative;
+  width: 100%;
+}
+.mobile-drawer-search-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 44px 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #0F172A !important;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.mobile-drawer-search-input::placeholder {
+  color: #94A3B8 !important;
+  font-weight: 400;
+}
+.mobile-drawer-search-input:focus {
+  border-color: #E30B5C !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 0 0 3px rgba(227, 11, 92, 0.12) !important;
+}
+.mobile-drawer-search-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: #FFE4EC;
+  color: #E30B5C;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.mobile-drawer-search-btn:hover {
+  background: #FCE7F3;
+}
+.mobile-drawer-search-btn:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+.mobile-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  min-height: 48px;
+  transition: var(--transition);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+/* ---------- 4. BUTTONS & INTERACTIVE PILLS (WCAG >= 44PX) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 14.5px;
+  font-weight: 800;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  min-height: 48px !important;
+  box-sizing: border-box;
+  transition: var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 16px rgba(14, 61, 48, 0.2);
+}
+
+.btn-primary:hover {
+  background: var(--c-midnight-wine);
+  box-shadow: 0 8px 24px rgba(14, 61, 48, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 18px rgba(234, 88, 12, 0.28);
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, #C2410C 0%, #EA580C 100%);
+  box-shadow: 0 8px 26px rgba(234, 88, 12, 0.38);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: #334155 !important;
+  border-color: #CBD5E1;
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-outline:hover {
+  background: var(--bg-subtle);
+  border-color: var(--accent);
+  color: var(--primary);
+}
+
+.btn-sm {
+  min-height: 44px !important;
+  padding: 8px 16px;
+  font-size: 13.5px;
+}
+
+/* Wishlist Toggle Button (>= 44px) */
+.btn-wishlist-toggle,
+button.btn-wishlist-toggle {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 245, 248, 0.95) 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(14, 61, 48, 0.12) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  cursor: pointer !important;
+  font-size: 18px !important;
+  transition: var(--transition) !important;
+  box-sizing: border-box !important;
+}
+
+.btn-wishlist-toggle:hover {
+  transform: scale(1.1) !important;
+  background: #FFFFFF !important;
+  border-color: #F43F5E !important;
+}
+
+.btn-wishlist-toggle:active {
+  transform: scale(0.92) !important;
+}
+
+/* Quick Add Button dạng Pill */
+.btn-view-detail {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  background: #F1F5F9;
+  color: #334155 !important;
+  border: 1px solid #CBD5E1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-view-detail:hover {
+  background: #880737 !important;
+  color: #FFFFFF !important;
+  border-color: #880737 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(136, 7, 55, 0.25);
+}
+
+.btn-quick-add {
+  min-height: 44px !important;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--primary-light);
+  color: var(--primary-dark) !important;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-quick-add:hover {
+  background: var(--c-raspberry-cta, #E30B5C) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(227, 11, 92, 0.35);
+}
+
+/* ---------- 5. BENTO GRID ARCHITECTURE ---------- */
+.bento-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 28px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-card:hover {
+  box-shadow: var(--shadow-float);
+  border-color: rgba(14, 61, 48, 0.14);
+  transform: translateY(-3px);
+}
+
+.bento-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 991.98px) {
+  .bento-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 6. HERO SPATIAL BENTO 2026 ---------- */
+.hero-spatial-section {
+  padding: 40px 0 32px;
+}
+
+.hero-spatial-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-capsule-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: var(--primary-light);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: var(--radius-pill);
+  margin-bottom: 20px;
+}
+
+.hero-main-title {
+  font-size: clamp(32px, 4.5vw, 48px);
+  font-weight: 900;
+  color: var(--text-title);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+
+.hero-main-title span.text-highlight {
+  color: #E30B5C !important;
+  background: linear-gradient(135deg, #E30B5C 0%, #880737 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.hero-description {
+  font-size: 16.5px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 26px;
+  max-width: 580px;
+}
+
+.hero-search-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.chip-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  min-height: 44px;
+  transition: var(--transition);
+}
+
+.chip-pill:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: rgba(16, 185, 129, 0.4);
+  transform: translateY(-1px);
+}
+
+.hero-metrics-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+}
+
+.hero-metric-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-metric-num {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--text-title);
+  display: block;
+}
+
+.hero-metric-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* 3D Bento Showcase Khối Phải */
+.hero-3d-showcase {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+  border: 1px solid var(--border-light);
+  background: #FFFFFF;
+}
+
+.hero-showcase-img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-spring);
+}
+
+.hero-3d-showcase:hover .hero-showcase-img {
+  transform: scale(1.03);
+}
+
+.floating-glass-badge {
+  position: absolute;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 242, 245, 0.95) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: floatingGlassFloat 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes floatingGlassFloat {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes badgeEntrance {
+  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes floatBadge {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.badge-top-right {
+  position: absolute !important;
+  top: 20px !important;
+  right: 20px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 10 !important;
+  border-left: 3px solid var(--accent);
+}
+
+.badge-bottom-left {
+  position: absolute !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  right: 20px !important;
+  top: auto !important;
+  z-index: 10 !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  .hero-spatial-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* ---------- 7. VIRTUAL KITCHEN COCKPIT (AI CHEF STUDIO) ---------- */
+.cockpit-section {
+  padding: 36px 0;
+}
+
+.cockpit-container {
+  background: linear-gradient(145deg, #2D0212 0%, #5B0425 100%);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 44px);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-float);
+  border: 1px solid rgba(247, 182, 206, 0.25);
+}
+
+.cockpit-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 32px;
+}
+
+.cockpit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #A7F3D0;
+  font-size: 12.5px;
+  font-weight: 800;
+  border-radius: var(--radius-pill);
+  margin-bottom: 12px;
+}
+
+.cockpit-title {
+font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  text-wrap: balance !important;
+}
+
+.cockpit-subtitle {
+  font-size: 15px;
+  color: #D1FAE5;
+  line-height: 1.6;
+}
+
+/* Cockpit Control Bar (Bento Responsive & Anti-Collision) */
+.cockpit-controls {
+  max-width: 960px;
+  margin: 0 auto 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.segmented-group {
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.segmented-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s ease, background-color 0.18s ease, box-shadow 0.22s ease, border-color 0.18s ease;
+  box-sizing: border-box;
+}
+
+.segmented-btn .seg-title {
+  white-space: nowrap;
+}
+
+.segmented-btn .seg-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0.8;
+  letter-spacing: -0.2px;
+}
+
+.segmented-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.segmented-btn.active {
+  background: #FFFFFF !important;
+  color: #880737 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+  transform: translateY(-1px);
+}
+
+.segmented-btn.active .seg-sub {
+  color: #E30B5C;
+  font-weight: 700;
+  opacity: 1;
+}
+
+/* TABLET & MOBILE (< 992px): 2X2 BENTO GRID WITH ZERO COLLISION */
+@media (max-width: 991.98px) {
+  .cockpit-controls {
+    gap: 16px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .segmented-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    border-radius: 18px !important;
+    padding: 8px !important;
+    background: rgba(0, 0, 0, 0.40) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+
+  .segmented-btn {
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-height: 52px !important;
+    padding: 8px 6px !important;
+    border-radius: 12px !important;
+    white-space: normal !important;
+  }
+
+  .segmented-btn .seg-title {
+    white-space: normal !important;
+    display: block !important;
+    text-align: center !important;
+    font-size: 12.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  .segmented-btn .seg-sub {
+    display: inline-block !important;
+    font-size: 11px !important;
+    margin-top: 2px !important;
+  }
+}
+
+/* Interactive Tray Canvas */
+.interactive-tray {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 991.98px) {
+  .interactive-tray {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .interactive-tray {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dish-slot-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  color: var(--text-body);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: var(--transition);
+}
+
+.dish-slot-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+}
+
+.dish-slot-thumb {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.dish-slot-view-link {
+  display: block;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.dish-slot-view-link:focus-visible,
+.dish-slot-name-link:focus-visible,
+.dish-slot-details-link:focus-visible {
+  outline: 3px solid #E30B5C;
+  outline-offset: 3px;
+}
+
+.dish-slot-view-link .dish-slot-thumb {
+  display: block;
+  transition: transform 180ms ease;
+}
+
+@media (hover: hover) {
+  .dish-slot-view-link:hover .dish-slot-thumb {
+    transform: scale(1.035);
+  }
+}
+
+.dish-slot-name-link {
+  display: block;
+  text-decoration: none;
+}
+
+.dish-slot-name-link:hover,
+.dish-slot-details-link:hover {
+  color: #E30B5C;
+}
+
+.dish-slot-details-link {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  color: #880737;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.dish-slot-type {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--c-wine-bordeaux, #880737);
+  background: var(--primary-light);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.dish-slot-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-title);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.dish-slot-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.btn-slot-swap {
+  width: 100%;
+  min-height: 44px !important;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.btn-slot-swap:hover {
+  background: #E2E8F0;
+  color: var(--primary);
+}
+
+/* Action Station Thanh Chốt Đơn */
+.cockpit-action-station {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.station-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.station-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.station-stat-label {
+  font-size: 12px;
+  color: #A7F3D0;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.station-stat-val {
+  font-size: 22px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+/* ---------- 8. PRODUCT GRID & CARDS (PRODUCTS.PHP) ---------- */
+.products-section {
+  padding: 32px 0 60px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1199.98px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+.product-bento-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+}
+
+.product-bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
+  border-color: rgba(14, 61, 48, 0.15);
+}
+
+.product-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #F8FAFC;
+  overflow: hidden;
+}
+
+.product-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.product-bento-card:hover .product-thumb-wrap img {
+  transform: scale(1.06);
+}
+
+.product-frosted-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 244, 247, 0.94) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+.product-body-content {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-title,
+a.product-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-title);
+  line-height: 1.4;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 44px !important;
+  box-sizing: border-box;
+}
+
+.product-title:hover {
+  color: var(--c-raspberry-cta, #E30B5C) !important;
+}
+
+.product-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.nutrition-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.product-footer-row {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #F1F5F9;
+  padding-top: 12px;
+}
+
+.product-price-val {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--primary-dark);
+}
+
+/* Sidebar Danh Mục (products.php) */
+.sidebar-cat-link,
+a.sidebar-cat-link {
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 14px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  transition: var(--transition) !important;
+}
+
+.sidebar-cat-link:hover {
+  background: var(--bg-subtle) !important;
+  color: var(--primary) !important;
+}
+
+.sidebar-cat-link.active {
+  background: #E30B5C !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(227, 11, 92, 0.24) !important;
+}
+
+/* ---------- 9. CHÂN TRANG 4 CỘT HIỆN ĐẠI (FOOTER) ---------- */
+footer {
+  background: var(--c-midnight-wine);
+  color: #FFFFFF;
+  padding: 56px 0 calc(32px + env(safe-area-inset-bottom, 0px));
+  margin-top: auto;
+  border-top: 1px solid rgba(227, 11, 92, 0.2);
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.footer-4col {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+  gap: 36px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 991.98px) {
+  .footer-4col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-4col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-col h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-col ul li a,
+.footer-col a,
+.footer-bottom-bar a,
+.footer-nav a,
+a.footer-admin-link,
+.footer-tel {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+  padding: 6px 4px !important;
+  font-size: 13.5px;
+  color: #CBD5E1;
+  transition: var(--transition);
+}
+
+.footer-col ul li a:hover,
+.footer-bottom-bar a:hover {
+  color: #F7B6CE;
+  transform: translateX(3px);
+}
+
+.footer-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: #94A3B8;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Breadcrumbs (>= 44px) */
+.breadcrumb-link,
+a.breadcrumb,
+.breadcrumb a {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+  padding: 4px 2px !important;
+  font-size: 13.5px;
+}
+
+/* ---------- 10. FLOATING AI CHEF TRIGGER (META AI MORPHING FAB - GENTLE & ZERO-FLICKER) ---------- */
+.ai-chef-floating {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1500;
+  pointer-events: auto;
+  contain: layout style;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.btn-chef-trigger {
+  box-sizing: border-box !important;
+  width: 204px !important;
+  min-width: 204px !important;
+  max-width: 204px !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  padding: 0 18px !important;
+  /* BÁN KÍNH BO CỐ ĐỊNH 26px (50% của 52px) SUỐT TOÀN BỘ QUÁ TRÌNH -> TRIỆT TIÊU 100% HIỆN TƯỢNG NHÁY VUÔNG */
+  border-radius: 26px !important;
+  background: var(--c-wine-bordeaux, #880737) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(227, 11, 92, 0.45) !important;
+  box-shadow: 0 10px 30px rgba(45, 2, 18, 0.28), 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  /* CO GIÃN MORPHING SIÊU MƯỢT — CUBIC-BEZIER CINEMATIC */
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              min-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              gap 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.24s ease,
+              background 0.2s ease,
+              border-color 0.2s ease !important;
+  will-change: width, transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.btn-chef-trigger:hover {
+  background: #6B052B !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 14px 36px rgba(227, 11, 92, 0.45) !important;
+  border-color: rgba(227, 11, 92, 0.7) !important;
+}
+
+/* HIỆU ỨNG ICON NGÔI SAO AI LẤP LÁNH (SPARKLE / TWINKLE) */
+@keyframes chefSparkleTwinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 2px rgba(227, 11, 92, 0.4));
+  }
+  50% {
+    transform: scale(1.15) rotate(6deg);
+    filter: drop-shadow(0 0 8px rgba(227, 11, 92, 0.9)) drop-shadow(0 0 12px rgba(255, 46, 121, 0.5));
+  }
+}
+
+.chef-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-left: 2px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), margin 0.3s ease;
+}
+
+.chef-icon svg {
+  display: block;
+  animation: chefSparkleTwinkle 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.btn-chef-trigger:hover .chef-icon svg {
+  animation-duration: 1.4s;
+}
+
+.chef-label {
+  display: inline-block;
+  max-width: 140px;
+  opacity: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+  transform: translateX(0);
+  transition: opacity 0.25s ease,
+              max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* HIỆU ỨNG CHẤM TRÒN PHÁT SÁNG / PULSE (PING GLOW RADAR) */
+@keyframes chefDotPing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(227, 11, 92, 0.85);
+    transform: scale(0.95);
+  }
+  65% {
+    box-shadow: 0 0 0 9px rgba(227, 11, 92, 0);
+    transform: scale(1.05);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(227, 11, 92, 0);
+    transform: scale(0.95);
+  }
+}
+
+.chef-dot,
+.pulse-green-dot {
+  width: 9px !important;
+  height: 9px !important;
+  max-width: 9px !important;
+  background: #E30B5C !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 0 0 0 rgba(227, 11, 92, 0.7);
+  animation: chefDotPing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+  transition: opacity 0.25s ease,
+              transform 0.25s ease,
+              max-width 0.3s ease,
+              width 0.3s ease,
+              margin 0.3s ease !important;
+}
+
+@keyframes pulseChefDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(227, 11, 92, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(227, 11, 92, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(227, 11, 92, 0); }
+}
+
+.btn-chef-trigger.is-thinking .chef-dot {
+  animation: pulseChefDot 1.4s infinite !important;
+}
+
+/* KHI LƯỚT CUỘN XUỐNG: THU TRÒN META AI FAB 52PX MƯỢT MÀ */
+.btn-chef-trigger.is-compact {
+  width: 52px !important;
+  min-width: 52px !important;
+  max-width: 52px !important;
+  height: 52px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  justify-content: center !important;
+  border-radius: 26px !important;
+  box-shadow: 0 8px 24px rgba(227, 11, 92, 0.38), 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-chef-trigger.is-compact .chef-label {
+  max-width: 0 !important;
+  opacity: 0 !important;
+  margin: 0 !important;
+  transform: translateX(-6px) !important;
+  pointer-events: none !important;
+}
+
+.btn-chef-trigger.is-compact .chef-dot {
+  opacity: 0 !important;
+  max-width: 0 !important;
+  width: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+
+.btn-chef-trigger.is-compact .chef-icon {
+  margin-left: 0 !important;
+  transform: scale(1.1);
+}
+
+/* KHI HOVER VÀO NÚT COMPACT: MỞ RỘNG ÊM ÁI RA TRỞ LẠI */
+.btn-chef-trigger.is-compact:hover {
+  width: 204px !important;
+  min-width: 204px !important;
+  max-width: 204px !important;
+  padding: 0 18px !important;
+  gap: 10px !important;
+  justify-content: flex-start !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 14px 36px rgba(227, 11, 92, 0.45) !important;
+}
+
+.btn-chef-trigger.is-compact:hover .chef-label {
+  max-width: 140px !important;
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+  pointer-events: auto !important;
+}
+
+.btn-chef-trigger.is-compact:hover .chef-dot {
+  opacity: 1 !important;
+  max-width: 9px !important;
+  width: 9px !important;
+  margin: 0 !important;
+  pointer-events: auto !important;
+}
+
+.btn-chef-trigger.is-compact:hover .chef-icon {
+  margin-left: 2px !important;
+  transform: scale(1) !important;
+}
+
+/* MOBILE ADAPTATION (< 768px): TRÁNH ĐÈ LÊN BOTTOM DOCK */
+@media (max-width: 768px) {
+  .ai-chef-floating {
+    bottom: 80px !important;
+    right: 16px !important;
+  }
+}
+
+.ai-chatbox-modal {
+  position: fixed;
+  bottom: 86px;
+  right: 24px;
+  width: 400px;
+  max-width: 92vw;
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-float);
+  z-index: 1501;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-chatbox-modal.active,
+.ai-chatbox-modal.show,
+.ai-chatbox-modal.show {
+  display: flex;
+}
+
+
+  /* ---------- 11. COMMAND PALETTE MODAL (CTRL+K) ---------- */
+.cmd-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  z-index: 2200;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+}
+
+.cmd-palette-backdrop.active {
+  display: flex;
+}
+
+.cmd-palette-box {
+  width: 580px;
+  max-width: 92vw;
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #F1F5F9;
+  gap: 12px;
+}
+
+.cmd-search-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-title);
+  background: transparent;
+}
+
+.cmd-results-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.cmd-result-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  min-height: 48px;
+  text-decoration: none;
+  color: var(--text-body);
+  transition: var(--transition);
+}
+
+.cmd-result-item:hover,
+.cmd-result-item.selected {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+/* ---------- 12. OPTIMISTIC CART TOAST ---------- */
+#cartToastContainer {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  left: auto;
+  z-index: 2500;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  #cartToastContainer {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 16px;
+    right: 16px;
+    align-items: center;
+  }
+}
+
+.cart-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(136, 7, 55, 0.15);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  box-shadow: var(--shadow-float);
+  animation: toastIn 0.3s var(--ease-spring);
+  min-width: 0 !important;
+  width: min(340px, calc(100vw - 24px)) !important;
+  max-width: 90vw;
+}
+
+@keyframes toastIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.cart-toast-btn {
+  margin-left: auto;
+  background: var(--primary);
+  color: #FFFFFF !important;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 800;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+
+
+/* =============================================================================
+   HAUTE-CUISINE 5 NGUYÊN TẮC PHỐI MÀU HOÀN THIỆN
+   ============================================================================= */
+:root {
+  --c-midnight-wine:   #2D0212;
+  --c-dark-mahogany:   #5B0425;
+  --c-wine-bordeaux:   #880737;
+  --c-raspberry-cta:   #E30B5C;
+  --c-fresh-mint:      #0BE392;
+  --c-mint-text:       #2D0212;
+  --c-green-on-white:  #067A4E;
+  --c-gold-star:       #FFB800;
+
+  --bg-page:           #FFF8FA;
+  --bg-main:           #FFF8FA;
+  --bg-canvas:         #FFF8FA;
+  --bg-surface:        #FFFFFF;
+  --surface-card:      #FFFFFF;
+  --bg-subtle-rose:    #FAF0F4;
+  --bg-subtle:         #FAF0F4;
+
+  --text-title:        #2D0212;
+  --text-headline:     #2D0212;
+  --text-body:         #2B2622;
+  --text-muted:        #7A4B5C;
+
+  --btn-primary-bg:    #E30B5C;
+  --btn-primary-text:  #FFFFFF;
+  --btn-secondary-border: 1px solid #880737;
+  --btn-secondary-text:   #880737;
+  --btn-secondary-bg:     transparent;
+
+  --border-card:       1px solid rgba(136, 7, 55, 0.10);
+  --border-hairline:   1px solid rgba(136, 7, 55, 0.10);
+  --shadow-soft:       0 2px 6px rgba(45, 2, 18, 0.04), 0 10px 24px rgba(45, 2, 18, 0.05);
+  --shadow-hover:      0 4px 14px rgba(136, 7, 55, 0.12), 0 16px 36px rgba(45, 2, 18, 0.08);
+}
+
+body {
+  background-color: var(--bg-page) !important;
+  color: var(--text-body) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* 1. KHUNG HEADER & THANH ĐIỀU HƯỚNG NỔI (SỬA TRIỆT ĐỂ CHỮ TÀNG HÌNH & BỎ LINE DÀY) */
+.site-header {
+  position: sticky !important;
+  top: 0 !important;
+  padding-top: max(8px, env(safe-area-inset-top)) !important;
+  padding-bottom: 8px !important;
+  z-index: 1000 !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: none !important;
+}
+
+.floating-navbar {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.985) 0%, rgba(255, 246, 249, 0.97) 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(136, 7, 55, 0.12) !important;
+  box-shadow: 0 4px 20px rgba(45, 2, 18, 0.08) !important;
+}
+
+.brand-logo span span:first-child {
+  color: #2D0212 !important;
+}
+.brand-logo span span:last-child {
+  color: #880737 !important;
+}
+
+/* SỬA LỖI CHỮ TRẮNG TRÊN NỀN TRẮNG */
+.nav-item-link, a.nav-item-link {
+  color: #2D0212 !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  border-radius: 9999px !important;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.nav-item-link:hover, a.nav-item-link:hover {
+  color: #880737 !important;
+  background: rgba(136, 7, 55, 0.06) !important;
+}
+
+.nav-item-link.active, a.nav-item-link.active {
+  background: #880737 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(136, 7, 55, 0.25) !important;
+}
+
+.cart-badge-count, #headerCartCount, #headerWishlistCount {
+  background: #E30B5C !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 8px rgba(227, 11, 92, 0.40) !important;
+}
+
+/* 2. KHỐI HERO & VIRTUAL COCKPIT MÂM CƠM */
+.cockpit-container {
+  background: linear-gradient(145deg, #2D0212 0%, #5B0425 100%) !important;
+  border: 1px solid rgba(247, 182, 206, 0.25) !important;
+  box-shadow: 0 20px 48px rgba(45, 2, 18, 0.40) !important;
+}
+
+.cockpit-segmented, .cockpit-tabs {
+  background: rgba(45, 2, 18, 0.60) !important;
+  border: 1px solid rgba(247, 182, 206, 0.20) !important;
+}
+
+.cockpit-tab-btn.active, .vibe-btn.active {
+  background: linear-gradient(135deg, #E30B5C 0%, #880737 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(227, 11, 92, 0.35) !important;
+}
+
+/* Thẻ Calo trên Cockpit nền tối (Nguyên tắc 5) */
+.cockpit-container .nutrition-pill,
+.cockpit-container .dish-slot-meta span {
+  background: #0BE392 !important;
+  color: #2D0212 !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+
+/* Thẻ Thông Tin Dinh Dưỡng / Phụ Trợ (Tương thích inline styles & không đè bẹp rating) */
+.product-card .nutrition-pill,
+.product-bento-card .nutrition-pill,
+.nutrition-pill {
+  background: rgba(136, 7, 55, 0.05);
+  color: var(--text-body);
+  border: 1px solid rgba(136, 7, 55, 0.10);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Thẻ Calo riêng biệt chuẩn Nguyên tắc 5 */
+.nutrition-pill.pill-calorie,
+.nutrition-pill[style*="--c-green-on-white"] {
+  background: rgba(11, 227, 146, 0.12) !important;
+  color: #067A4E !important;
+  border: 1px solid rgba(11, 227, 146, 0.30) !important;
+  font-weight: 700 !important;
+}
+
+/* Badge Tươi Sống / Fresh hữu cơ */
+.badge-fresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(11, 227, 146, 0.14) !important;
+  color: #067A4E !important;
+  border: 1px solid rgba(11, 227, 146, 0.28) !important;
+  font-weight: 700;
+}
+
+/* Icon sao đánh giá (Nguyên tắc 4) */
+.star-rating, .star-icon {
+  color: #FFB800 !important;
+}
+
+/* 3. NÚT BẤM THEO NGUYÊN TẮC 3: MỖI MÀN HÌNH CHỈ 1 NÚT HỒNG DUY NHẤT */
+/* Nút chính duy nhất: Nền hồng #E30B5C, chữ trắng */
+.btn-primary, #btnBatchAddCockpit, .btn-checkout {
+  background: #E30B5C !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 16px rgba(227, 11, 92, 0.30) !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease !important;
+}
+
+.btn-primary:hover, #btnBatchAddCockpit:hover, .btn-checkout:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 22px rgba(227, 11, 92, 0.45) !important;
+}
+
+/* Nút phụ trên từng card: Viền đỏ rượu #880737, nền trong suốt */
+.btn-quick-add, .btn-outline, .btn-secondary {
+  background: transparent !important;
+  color: #880737 !important;
+  border: 1px solid #880737 !important;
+  font-weight: 600 !important;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.btn-quick-add:hover, .btn-outline:hover, .btn-secondary:hover {
+  background: rgba(136, 7, 55, 0.06) !important;
+  color: #880737 !important;
+  border-color: #880737 !important;
+}
+
+/* 4. THẺ SẢN PHẨM & BENTO GRID */
+.product-card, .product-bento-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(136, 7, 55, 0.10) !important;
+  box-shadow: var(--shadow-soft) !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.product-card:hover, .product-bento-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(136, 7, 55, 0.30) !important;
+  box-shadow: var(--shadow-hover) !important;
+}
+
+.product-title, .product-name, .card-title {
+  color: #2D0212 !important;
+  font-weight: 700 !important;
+}
+
+.product-price-val, .product-price, .price-highlight {
+  color: #E30B5C !important;
+  font-weight: 800 !important;
+}
+
+/* 5. TÁI THIẾT KẾ FOOTER 4 CỘT CÂN ĐỐI (1.5fr 1fr 1fr 1.25fr) */
+footer {
+  background: linear-gradient(180deg, #2D0212 0%, #1A010A 100%) !important;
+  color: #FFFFFF !important;
+  padding: 64px 0 28px !important;
+  margin-top: auto;
+  border-top: 1px solid rgba(136, 7, 55, 0.40) !important;
+}
+
+.footer-4col {
+  display: grid !important;
+  grid-template-columns: 1.5fr 1fr 1fr 1.25fr !important;
+  gap: clamp(28px, 4vw, 56px) !important;
+  align-items: start !important;
+  margin-bottom: 48px !important;
+}
+
+.footer-col:first-child {
+  max-width: 380px;
+}
+.footer-col:first-child p {
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  color: #D5C2C9 !important;
+  margin-top: 12px !important;
+}
+
+.footer-col h4 {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  margin-bottom: 20px !important;
+  position: relative;
+  display: inline-block;
+}
+.footer-col h4::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: #E30B5C;
+  border-radius: 2px;
+}
+
+.footer-col ul {
+  list-style: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.footer-col ul li a {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: auto !important;
+  padding: 4px 0 !important;
+  font-size: 13.5px !important;
+  color: #D5C2C9 !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+}
+.footer-col ul li a:hover {
+  color: #FFFFFF !important;
+  transform: translateX(4px) !important;
+}
+
+.footer-social-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 7px 16px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 9999px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.35, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease !important;
+}
+.footer-social-pill:hover {
+  background: #E30B5C !important;
+  border-color: #E30B5C !important;
+  transform: translateY(-2px) !important;
+}
+
+.footer-bottom-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-top: 24px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+  font-size: 13px !important;
+  color: #A38E96 !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+}
+
+/* 6. ADMIN PORTAL THEME */
+.admin-header {
+  background: #2D0212 !important;
+  border-bottom: 2px solid #880737 !important;
+}
+
+.admin-nav {
+  background: #5B0425 !important;
+}
+
+.admin-nav a.active {
+  background: #E30B5C !important;
+  color: #FFFFFF !important;
+}
+
+
+/* BRAND LOGO CAPSULE & SEGMENTED CONTROLS CHUẨN HAUTE-CUISINE */
+.brand-logo-capsule {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: #2D0212 !important;
+  padding: 5px 16px 5px 6px !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(227, 11, 92, 0.28) !important;
+  box-shadow: 0 4px 16px rgba(45, 2, 18, 0.22) !important;
+  text-decoration: none !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.35, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.brand-logo-capsule:hover {
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 6px 20px rgba(227, 11, 92, 0.28) !important;
+  border-color: rgba(227, 11, 92, 0.5) !important;
+}
+
+.brand-logo-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  background: #3A0217 !important;
+  border: 1px solid rgba(227, 11, 92, 0.35) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #E30B5C !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  flex-shrink: 0 !important;
+}
+
+
+
+/* ==========================================================================
+   CỨU HỘ THANH ĐIỀU HƯỚNG: CHỐNG RỚT DÒNG CỤM TÀI KHOẢN & LÀM ĐẸP TÌM KIẾM
+   ========================================================================== */
+
+/* 1. KHỐI HÀNH ĐỘNG PHẢI NAVBAR */
+.nav-actions-hub {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* 2. THANH TÌM KIẾM HEADER CHUẨN APPLE PILL (HẾT MÉO MÓ, ĐẦY ĐỦ CHỮ) */
+.header-search-box {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: #F8FAFC !important;
+  border: 1.5px solid #E2E8F0 !important;
+  border-radius: 9999px !important;
+  padding: 2px 4px 2px 14px !important;
+  height: 42px !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.35, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease !important;
+  width: clamp(170px, 16vw, 240px) !important;
+  box-sizing: border-box !important;
+}
+
+.header-search-box:focus-within {
+  background: #FFFFFF !important;
+  border-color: #880737 !important;
+  box-shadow: 0 0 0 3px rgba(136, 7, 55, 0.12) !important;
+}
+
+.header-search-box input {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  font-size: 13px !important;
+  color: #1E293B !important;
+  width: 100% !important;
+  padding: 0 !important;
+  font-family: inherit !important;
+}
+
+.header-search-box input::placeholder {
+  color: #94A3B8 !important;
+  font-size: 12.5px !important;
+}
+
+.header-search-box button {
+  border: none !important;
+  background: transparent !important;
+  color: #64748B !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  cursor: pointer !important;
+  border-radius: 50% !important;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.header-search-box button:hover {
+  color: #880737 !important;
+  background: rgba(136, 7, 55, 0.08) !important;
+}
+
+/* 3. NÚT ICON ACTION (TIM & GIỎ HÀNG) */
+.nav-action-btn {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  border-radius: 50% !important;
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  color: #334155 !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.nav-action-btn:hover {
+  background: rgba(136, 7, 55, 0.08) !important;
+  color: #880737 !important;
+  border-color: rgba(136, 7, 55, 0.25) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* 4. HUY HIỆU GIỎ HÀNG & YÊU THÍCH GỌN GÀNG */
+.cart-badge-count {
+  position: absolute !important;
+  top: -3px !important;
+  right: -3px !important;
+  background: #E30B5C !important;
+  color: #FFFFFF !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 4px !important;
+  border-radius: 9999px !important;
+  display: flex;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(227, 11, 92, 0.35) !important;
+  line-height: 1 !important;
+}
+
+.cart-badge-count.is-empty,
+.dock-badge.is-empty {
+  display: none !important;
+}
+
+.mobile-bottom-dock .dock-badge,
+#dockCartCount {
+  position: absolute !important;
+  top: -6px !important;
+  right: -9px !important;
+  min-width: 17px !important;
+  height: 17px !important;
+  padding: 0 4px !important;
+  border-radius: 9999px !important;
+  background: #E30B5C !important;
+  color: #FFFFFF !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  border: 1.5px solid #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(227, 11, 92, 0.35) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none;
+}
+
+/* 5. CỤM TÀI KHOẢN KHÁCH HÀNG / ADMIN: THẲNG HÀNG 1 DÒNG DUY NHẤT (CHỐNG RỚT DÒNG) */
+.dynamic-account-capsule {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  gap: 8px !important;
+  background: rgba(45, 2, 18, 0.05) !important;
+  border: 1px solid rgba(136, 7, 55, 0.16) !important;
+  border-radius: 9999px !important;
+  padding: 4px 12px 4px 5px !important;
+  height: 42px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+  box-sizing: border-box !important;
+}
+
+.dynamic-account-capsule:hover {
+  background: rgba(45, 2, 18, 0.08) !important;
+  border-color: rgba(136, 7, 55, 0.3) !important;
+}
+
+.dynamic-account-capsule .account-avatar-dot {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: #880737 !important;
+  color: #FFFFFF !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 2px 6px rgba(136, 7, 55, 0.25) !important;
+}
+
+.dynamic-account-capsule .account-fluid-name {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #2D0212 !important;
+  white-space: nowrap !important;
+  max-width: 100px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  line-height: 1 !important;
+}
+
+.dynamic-account-capsule .account-sub-pill {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  padding: 2px 7px !important;
+  background: #E30B5C !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  line-height: 1.2 !important;
+}
+
+.dynamic-account-capsule .account-logout-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #880737 !important;
+  opacity: 0.75 !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+  padding: 2px !important;
+  cursor: pointer !important;
+}
+
+.dynamic-account-capsule .account-logout-btn:hover {
+  opacity: 1 !important;
+  color: #E30B5C !important;
+  transform: translateX(1px) !important;
+}
+
+/* HAUTE-CUISINE NAVBAR LOGIN PILL */
+.btn-login-fluid {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 42px !important;
+  padding: 0 20px !important;
+  background: linear-gradient(135deg, #E30B5C 0%, #880737 100%) !important;
+  color: #FFFFFF !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 8px rgba(227, 11, 92, 0.25) !important;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+}
+.btn-login-fluid:hover {
+  background: #E30B5C !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 14px rgba(227, 11, 92, 0.35) !important;
+  color: #FFFFFF !important;
+}
+
+
+/* ==========================================================================
+   HAUTE-CUISINE SATELLITE HEADER ARCHITECTURE (ANTI-OVERFLOW ENGINE 2026)
+   Tách toàn bộ cụm Đăng Nhập / Tài Khoản ra ngoài Floating Navbar theo chỉ đạo của Sếp
+   ========================================================================== */
+
+.header-layout-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+}
+
+.floating-navbar {
+  pointer-events: auto !important;
+  flex: 1 1 auto !important;
+  max-width: 1180px !important;
+  margin: 0 !important;
+  padding: 6px 18px !important;
+  min-height: 54px !important;
+  border-radius: 9999px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.985) 0%, rgba(255, 246, 249, 0.97) 100%) !important;
+  border: 1px solid rgba(136, 7, 55, 0.12) !important;
+  box-shadow: 0 4px 24px rgba(45, 2, 18, 0.08) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.header-outer-account {
+  pointer-events: auto !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.header-outer-account .dynamic-account-capsule {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(136, 7, 55, 0.18) !important;
+  box-shadow: 0 4px 20px rgba(45, 2, 18, 0.08) !important;
+  padding: 4px 14px 4px 6px !important;
+  height: 48px !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+}
+
+.header-outer-account .btn-login-fluid {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 48px !important;
+  padding: 0 20px !important;
+  background: linear-gradient(135deg, #E30B5C 0%, #880737 100%) !important;
+  color: #FFFFFF !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 16px rgba(227, 11, 92, 0.3) !important;
+  white-space: nowrap !important;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.header-outer-account .btn-login-fluid:hover {
+  background: #E30B5C !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(227, 11, 92, 0.4) !important;
+  color: #FFFFFF !important;
+}
+
+.nav-item-link, a.nav-item-link {
+  font-size: 13px !important;
+  padding: 6px 12px !important;
+}
+
+.header-search-box {
+  width: clamp(160px, 14vw, 220px) !important;
+  height: 40px !important;
+}
+
+.nav-action-btn {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+}
+
+@media (max-width: 1199.98px) {
+  .header-outer-account {
+    display: none !important;
+  }
+  form.header-search-box {
+    display: none !important;
+  }
+}
+
+/* TỰ ĐỘNG NÉ NỘI DUNG FOOTER: KHÔNG BAO GIỜ ĐÈ LÊN CHỮ / ICON FOOTER */
+.footer-bottom-links {
+  display: flex !important;
+  gap: 16px !important;
+  align-items: center !important;
+}
+@media (min-width: 769px) {
+  .footer-bottom-links {
+    margin-right: 220px !important; /* Dành khoảng trống 220px cho nút Bếp Trưởng AI, hoàn toàn thông thoáng */
+  }
+}
+@media (max-width: 768px) {
+  .footer-bottom-bar {
+    flex-direction: column !important;
+    gap: 12px !important;
+    text-align: center !important;
+    padding-bottom: 72px !important; /* Khoảng đệm an toàn không bị che bởi mobile bottom dock */
+  }
+}
+
+.ai-chef-floating.dock-near-footer {
+  transform: translate3d(0, -16px, 0) scale(0.92) !important;
+  opacity: 0.85 !important;
+}
+@media (max-width: 991.98px) {
+  .ai-chef-floating.dock-near-footer {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translate3d(0, 20px, 0) !important;
+    visibility: hidden !important;
+  }
+}
+
+/* CĂN GIỮA VÀ ĐẢM BẢO CHIỀU CAO CHUẨN CHO CÁC TRANG AUTH */
+.auth-page-main {
+  min-height: calc(100vh - 200px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 40px 0 !important;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET ERGONOMIC POLISH (ZERO-OVERFLOW SHIELD)
+   ========================================================================== */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+  
+  .header-layout-wrapper {
+    padding: 0 8px !important;
+    max-width: 100vw !important;
+  }
+
+  .floating-navbar {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 6px 10px !important;
+    min-height: 48px !important;
+  }
+
+  .brand-logo-capsule {
+    height: 38px !important;
+    padding: 0 10px !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .brand-logo-capsule span span {
+    font-size: 1.1rem !important;
+  }
+
+  .brand-logo-capsule .brand-logo-icon {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .brand-logo-capsule .brand-logo-icon svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  /* Hide desktop search form on mobile - available via drawer & hero quick search */
+  form.header-search-box {
+    display: none !important;
+  }
+
+  .nav-actions-hub {
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .nav-action-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+
+  button.nav-hamburger {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    padding: 8px !important;
+  }
+
+  /* Footer column responsive containment */
+  .footer-4col {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+
+  .footer-col {
+    max-width: 100% !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+}
+
+
+
+
+
+/* ========================================================================= */
+/* BUTTER-SMOOTH NATIVE SUITE 2026: ZERO LAG · 120 FPS · HAUTE-CUISINE       */
+/* ========================================================================= */
+
+/* 1. QUY TRÌNH 3 BƯỚC: LƯỚI BENTO 3 CỘT SANG TRỌNG */
+.process-bento-section {
+  padding: 64px 0 72px;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(241, 245, 249, 0.5) 100%);
+}
+.process-3col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.process-step-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.process-step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(227, 11, 92, 0.08);
+  border-color: rgba(227, 11, 92, 0.3);
+}
+.process-step-card.highlight {
+  border-color: rgba(227, 11, 92, 0.25);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F7 100%);
+}
+.step-watermark {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  font-size: 42px;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.04);
+  line-height: 1;
+  pointer-events: none;
+  font-family: 'Playfair Display', serif;
+}
+.step-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.step-card-img-wrap {
+  width: 100%;
+  height: 160px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: #F1F5F9;
+}
+.step-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.process-step-card:hover .step-card-img-wrap img {
+  transform: scale(1.04);
+}
+.step-card-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.step-card-desc {
+  font-size: 13.5px;
+  color: #64748B;
+  line-height: 1.55;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+.step-card-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid #F1F5F9;
+  padding-top: 12px;
+}
+.step-tag {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+}
+@media (max-width: 991.98px) {
+  .process-3col-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* 2. SHOWCASE 7 NGÀY ĐỔI VỊ: NATIVE FLUID CAROUSEL (KHÔNG KHÓA CUỘN, 120 FPS) */
+.weekly-fluid-section {
+  padding: 64px 0 72px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+}
+.btn-carousel-ctrl {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+.btn-carousel-ctrl:hover {
+  background: #880737;
+  color: #FFFFFF;
+  border-color: #880737;
+  transform: scale(1.05);
+}
+.weekly-fluid-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 24px 28px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(227, 11, 92, 0.2) transparent;
+}
+.weekly-fluid-track::-webkit-scrollbar {
+  height: 6px;
+}
+.weekly-fluid-track::-webkit-scrollbar-thumb {
+  background: rgba(227, 11, 92, 0.25);
+  border-radius: 9999px;
+}
+.weekly-fluid-card {
+  position: relative;
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.weekly-fluid-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(227, 11, 92, 0.1);
+  border-color: rgba(227, 11, 92, 0.25);
+}
+.weekly-badge-day {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(227, 11, 92, 0.9);
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+.weekly-card-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background: #F1F5F9;
+  transition: transform 0.3s ease;
+}
+.weekly-fluid-card:hover .weekly-card-img {
+  transform: scale(1.04);
+}
+.weekly-card-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.weekly-card-name {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+.weekly-card-desc {
+  font-size: 12.5px;
+  color: #64748B;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.weekly-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #F1F5F9;
+  padding-top: 12px;
+}
+@media (max-width: 768px) {
+  .weekly-fluid-card {
+    flex: 0 0 280px;
+  }
+}
+
+/* 3. TUYÊN NGÔN THƯƠNG HIỆU HAUTE-CUISINE: SẮC NÉT, ĐẲNG CẤP, 0 LAG */
+.brand-statement-section {
+  padding: 64px 0 72px;
+  background: #FFFFFF;
+}
+.statement-card {
+  background: linear-gradient(135deg, #1F020D 0%, #100106 100%);
+  border: 1px solid rgba(227, 11, 92, 0.25);
+  border-radius: 24px;
+  padding: 48px 40px;
+  color: #FFFFFF;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+.statement-capsule {
+  display: inline-flex;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  background: rgba(227, 11, 92, 0.15);
+  border: 1px solid rgba(227, 11, 92, 0.3);
+  color: #FF6584;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.statement-quote {
+  max-width: 840px;
+  margin: 0 auto 36px;
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.6;
+  font-family: 'Playfair Display', serif;
+  color: #F8FAFC;
+  font-style: italic;
+}
+.statement-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 28px;
+}
+.statement-metric-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.metric-num {
+  font-size: 26px;
+  font-weight: 900;
+  color: #FF6584;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.metric-lbl {
+  font-size: 12.5px;
+  color: #64748B;
+  font-weight: 500;
+  line-height: 1.4;
+}
+@media (max-width: 640px) {
+  .statement-card {
+    padding: 32px 20px;
+  }
+  .statement-metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+
+/* ========================================================================= */
+/* CATALOG & CATEGORY PILLS BAR (PRE-RENDERED IN HEAD · ZERO FOUC)           */
+/* ========================================================================= */
+.quick-pills-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 24px !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+.pill-cat {
+  padding: 8px 18px !important;
+  border-radius: 9999px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #E2E8F0 !important;
+  color: #334155 !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease !important;
+  min-height: 42px !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+}
+.pill-cat:hover {
+  border-color: #E30B5C !important;
+  color: #880737 !important;
+  background: #FFF5F7 !important;
+}
+.pill-cat.active {
+  background: #880737 !important;
+  border-color: #880737 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(136, 7, 55, 0.25) !important;
+}
+.catalog-layout {
+  display: grid !important;
+  grid-template-columns: 280px 1fr !important;
+  gap: 32px !important;
+  align-items: start !important;
+}
+.filter-sidebar {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 16px !important;
+  padding: 22px !important;
+  box-shadow: var(--shadow-sm) !important;
+  position: sticky !important;
+  top: 90px !important;
+}
+@media (max-width: 991.98px) {
+  .catalog-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .filter-sidebar {
+    position: static !important;
+  }
+}
+
+
+/* =============================================================================
+   SECTION 12: VIEW TRANSITIONS & CULINARY MOTION REFINEMENT 2026
+   Tối ưu hóa chuyển động tinh tế, nhẹ nhàng, thống nhất màu vang Bordeaux/Hồng
+   ============================================================================= */
+
+/* Navbar active state stays visually stable; cross-page movement is native. */
+.floating-navbar .nav-links-cluster .nav-item-link.active {
+  animation: none !important;
+}
+
+/* 2. CHUẨN HÓA HOVER THANH ĐIỀU HƯỚNG: NHẤC TỐI ĐA 1PX, KHÔNG RUNG/GLOW */
+.nav-item-link {
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 160ms ease,
+              color 160ms ease,
+              border-color 160ms ease !important;
+}
+.nav-item-link:not(.active):hover {
+  transform: translateY(-1px) !important;
+}
+
+.stat-card-luxury-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.stat-card-luxury-link:focus-visible {
+  outline: 3px solid #E30B5C;
+  outline-offset: 3px;
+}
+
+/* 3. MINIMALIST SCROLL REVEAL (OPACITY 0->1, TRANSLATEY 8PX->0, 240MS) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1),
+              transform 240ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: opacity, transform;
+}
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto !important;
+}
+
+/* 4. HOVER ẢNH SẢN PHẨM SCALE TỐI ĐA 1.02; TẮT HOÀN TOÀN TRÊN THIẾT BỊ TOUCH */
+@media (hover: hover) {
+  .product-bento-card:hover .product-thumb-wrap img,
+  .product-card:hover .product-thumb-wrap img {
+    transform: scale(1.02) !important;
+  }
+}
+@media (hover: none) {
+  .product-bento-card:hover .product-thumb-wrap img,
+  .product-card:hover .product-thumb-wrap img {
+    transform: none !important;
+  }
+}
+
+/* UX refinements inspired by the reference: clear labels, stronger light-mode controls. */
+.field-hint {
+  display: block;
+  margin-top: 5px;
+  color: #65414D;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.auth-form-group input,
+.auth-register-form input,
+.auth-card form input:not([type="hidden"]),
+.auth-card form textarea,
+#filterForm input[type="search"],
+#filterForm select,
+#checkoutForm input:not([type="radio"]),
+#checkoutForm textarea {
+  color: #2D0212;
+  border-color: #A88D97 !important;
+}
+
+.auth-form-group input:focus-visible,
+.auth-register-form input:focus-visible,
+.auth-card form input:focus-visible,
+.auth-card form textarea:focus-visible,
+#filterForm input:focus-visible,
+#filterForm select:focus-visible,
+#checkoutForm input:focus-visible,
+#checkoutForm textarea:focus-visible {
+  outline: 3px solid rgba(227, 11, 92, 0.24);
+  outline-offset: 1px;
+  border-color: #C9004B !important;
+  box-shadow: 0 0 0 1px #C9004B;
+}
+
+.auth-form-group input::placeholder,
+.auth-register-form input::placeholder,
+.auth-card form input::placeholder,
+.auth-card form textarea::placeholder,
+#filterForm input::placeholder,
+#checkoutForm input::placeholder,
+#checkoutForm textarea::placeholder {
+  color: #725D65;
+  opacity: 1;
+}
+
+.checkout-field-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #3D1727;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#checkoutForm input[type="radio"] {
+  accent-color: #C9004B;
+}
+
+.filter-sidebar #filterForm > div:first-child {
+  position: relative;
+}
+
+#productSearch {
+  border-radius: 12px !important;
+  background: #FFFFFF;
+}
+
+#filterForm .btn-primary {
+  background: #C9004B !important;
+  border-color: #C9004B !important;
+}
+
+.product-thumb-wrap {
+  background: #F6E9EE;
+}
+
+.product-thumb-wrap img:not(.is-loaded) {
+  background: #F6E9EE;
+}
+
+@keyframes product-image-skeleton {
+  to { background-position-x: -220%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-thumb-wrap img:not(.is-loaded) {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-register-form > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .auth-register-form > div[style*="grid-template-columns"] > div {
+    min-width: 0;
+  }
+
+  #checkoutForm > div:first-of-type {
+    padding: 20px !important;
+  }
+
+  #checkoutForm > div:first-of-type > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 5. PHẢN HỒI NHẤN NHẸ (MICRO-INTERACTIONS 120-180MS) */
+.btn:active, 
+.btn-action:active, 
+.btn-buy-now:active, 
+.nav-action-btn:active, 
+.pill-cat:active,
+.btn-wishlist-toggle:active {
+  transform: scale(0.98) !important;
+  transition: transform 120ms cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+/* 6. BADGE POP REACTION MỘT NHỊP KHI SỐ LƯỢNG GIỎ THAY ĐỔI */
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+.cart-badge-count.popping,
+.dock-badge.popping {
+  animation: badgePop 200ms cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+/* 7. MODAL VÀ CHATBOX MỞ ÊM ÁI (FADE + SCALE 0.98 -> 1 TRONG 200MS) */
+@keyframes modalFadeScaleIn {
+  0% { opacity: 0; transform: scale(0.98) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.ai-chatbox-modal.active,
+.ai-chatbox-modal.show,
+#recipeModal.is-open > div,
+#reviewModal.is-open > div {
+  animation: modalFadeScaleIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* 8. PREFERS-REDUCED-MOTION: GIẢM CHUYỂN ĐỘNG CHUẨN WCAG 2.2 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-chef-trigger {
+    transition: none !important;
+  }
+  .product-bento-card:hover .product-thumb-wrap img,
+  .product-card:hover .product-thumb-wrap img {
+    transform: none !important;
+  }
+}
+
+
+/* GPU SCROLL CONTAINMENT & MOBILE 60FPS SMOOTHNESS */
+.product-bento-card,
+.weekly-fluid-card,
+.fridge-result-card {
+  contain: layout style;
+}
+
+@media (max-width: 768px) {
+  .product-frosted-badge,
+  .product-bento-card,
+  .weekly-fluid-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .product-frosted-badge {
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+}

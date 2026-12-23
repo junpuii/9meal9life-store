@@ -1,0 +1,2013 @@
+/* =============================================================================
+   9MEAL9LIFE MOTION SYSTEM 2026 — PREMIUM FOOD-TECH CINEMATIC
+   Tối ưu hóa phần cứng · VSYNC 60Hz / 120Hz / 144Hz / VRR · Chuẩn WCAG 2.1 AAA
+   Hardware-Accelerated Spotlight Glow · Zero Backdrop-Filter Bottlenecks
+   ============================================================================= */
+
+/* =============================================================================
+   0. NATIVE VIEW TRANSITIONS (CROSS-DOCUMENT & SAME-DOCUMENT NAVIGATION)
+   ============================================================================= */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation: 0.16s cubic-bezier(0.22, 1, 0.36, 1) both nativeViewFadeOut;
+}
+
+::view-transition-new(root) {
+  animation: 0.22s cubic-bezier(0.22, 1, 0.36, 1) both nativeViewFadeIn;
+}
+
+@keyframes nativeViewFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+}
+
+@keyframes nativeViewFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.008);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+:root {
+  /* MOTION TOKENS - DỰA TRÊN ĐƯỜNG CONG TỰ NHIÊN CỦA VẬT LÝ */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --dur-micro: 120ms;
+  --dur-fast: 180ms;
+  --dur-normal: 240ms;
+  --dur-cinematic: 320ms;
+
+  --trans-transform: transform var(--dur-normal) var(--ease-cinematic);
+  --trans-color: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  --trans-surface: transform var(--dur-normal) var(--ease-cinematic), box-shadow var(--dur-normal) var(--ease-cinematic), border-color var(--dur-fast) ease;
+
+  /* Chuẩn hóa biến transition - không layout reflow */
+  --transition: transform 0.22s var(--ease-cinematic), opacity 0.2s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease;
+}
+
+/* =============================================================================
+   GPU BOTTLENECK ELIMINATION: HIGH-ALPHA TINTED GRADIENTS (NO BACKDROP BLUR)
+   Loại bỏ hoàn toàn chi phí shader blur gây tụt FPS trên GPU điện thoại & laptop
+   ============================================================================= */
+.floating-navbar,
+.floating-glass-badge,
+.product-frosted-badge,
+.mobile-drawer-overlay,
+.cmd-palette-backdrop,
+.cart-dropdown-menu,
+.btn-wishlist-toggle,
+.has-morph-pill .nav-item-link:hover,
+.has-morph-pill .nav-item-link:focus-visible {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Floating Navbar: Gradient trắng ánh hồng Champagne sang trọng */
+.floating-navbar {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.985) 0%, rgba(255, 246, 249, 0.97) 100%) !important;
+  border: 1px solid rgba(136, 7, 55, 0.12) !important;
+  box-shadow: 0 8px 28px -4px rgba(45, 2, 18, 0.08), 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Floating Glass Badges */
+.floating-glass-badge {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 242, 245, 0.95) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 8px 24px rgba(45, 2, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Product Frosted Badge */
+.product-frosted-badge {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 244, 247, 0.94) 100%) !important;
+  border: 1px solid rgba(227, 11, 92, 0.15) !important;
+  box-shadow: 0 2px 8px rgba(45, 2, 18, 0.06) !important;
+}
+
+/* Mobile Drawer & Modal Backdrops: High-Alpha Tint mà không cần blur shader */
+.mobile-drawer-overlay,
+.cmd-palette-backdrop {
+  background: rgba(15, 23, 42, 0.65) !important;
+}
+
+/* Cart Dropdown Menu */
+.cart-dropdown-menu {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF8FA 100%) !important;
+  border: 1px solid rgba(136, 7, 55, 0.12) !important;
+  box-shadow: 0 20px 48px -10px rgba(45, 2, 18, 0.18), 0 0 0 1px rgba(227, 11, 92, 0.05) !important;
+}
+
+/* Hover trên Navbar Links */
+.has-morph-pill .nav-item-link:not(.active):not(.is-pill-target):hover,
+.has-morph-pill .nav-item-link:not(.active):not(.is-pill-target):focus-visible {
+  color: #880737 !important;
+  background: linear-gradient(135deg, rgba(136, 7, 55, 0.08) 0%, rgba(227, 11, 92, 0.05) 100%) !important;
+}
+
+/* =============================================================================
+   1. CINEMATIC TOP PROGRESS BAR (GLOW RUNNER - 100% GPU COMPOSITED)
+   Không dùng setInterval, chạy mượt theo VSYNC của màn hình 60/120/144Hz
+   ============================================================================= */
+.cinematic-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #880737 0%, #E30B5C 50%, #FF2E79 100%);
+  box-shadow: 0 0 10px rgba(227, 11, 92, 0.75), 0 0 4px #FF2E79;
+  z-index: 999999;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.24s var(--ease-cinematic), opacity 0.18s ease;
+  will-change: auto;
+}
+
+.cinematic-progress-bar.is-loading {
+  opacity: 1;
+  transform: scaleX(0.85);
+  will-change: transform, opacity;
+}
+
+.cinematic-progress-bar.is-complete {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 0.12s ease-out, opacity 0.18s ease 0.1s;
+  will-change: transform, opacity;
+}
+
+.cinematic-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9));
+  box-shadow: 0 0 14px 2px #FF4D8D;
+}
+
+/* =============================================================================
+   2. SEAMLESS PAGE TRANSITIONS (CHUYỂN CẢNH NỘI DUNG ĐỒNG NHỊP VỚI NAVBAR)
+   ============================================================================= */
+.page-cinematic-enter,
+.page-is-leaving {
+  will-change: opacity, transform;
+}
+
+/* Nội dung trang mới xuất hiện */
+.page-cinematic-enter {
+  animation: pageCinematicEnter 0.26s var(--ease-cinematic) both;
+}
+
+/* Nội dung trang cũ rời đi */
+.page-is-leaving {
+  opacity: 0 !important;
+  transform: translateY(-4px) !important;
+  transition: opacity 0.18s ease-in, transform 0.18s ease-in !important;
+  pointer-events: none;
+}
+
+@keyframes pageCinematicEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================================================================
+   3. NAVBAR MORPHING PILL & TƯƠNG PHẢN MÀU CHỮ TUYỆT ĐỐI
+   ============================================================================= */
+.nav-links-cluster {
+  position: relative !important;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-morph-pill {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 9999px;
+  background: #880737;
+  box-shadow: 0 3px 10px rgba(136, 7, 55, 0.22);
+  pointer-events: none;
+  will-change: transform, width, height;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), width 360ms cubic-bezier(0.22, 1, 0.36, 1), height 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+}
+
+.nav-item-link {
+  position: relative !important;
+  z-index: 2 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2D0212 !important;
+  border-radius: 9999px;
+  min-height: 40px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease !important;
+  cursor: pointer;
+}
+
+.nav-item-link:not(.active):not(.is-pill-target):hover,
+.has-morph-pill .nav-item-link:not(.active):not(.is-pill-target):hover {
+  color: #880737 !important;
+  background: rgba(136, 7, 55, 0.08) !important;
+}
+
+.nav-item-link.active,
+a.nav-item-link.active,
+.has-morph-pill .nav-item-link.active,
+.has-morph-pill .nav-item-link.is-pill-target {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+.nav-item-link.active:hover,
+.has-morph-pill .nav-item-link.active:hover,
+.has-morph-pill .nav-item-link.is-pill-target:hover {
+  color: #FFFFFF !important;
+  background: transparent !important;
+}
+
+.nav-item-link:active {
+  transform: scale(0.96);
+}
+
+/* Brand Logo */
+.brand-logo-capsule {
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease !important;
+}
+
+.brand-logo-capsule:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.brand-logo-capsule:hover .brand-logo-icon {
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 4px 16px rgba(227, 11, 92, 0.45);
+}
+
+.brand-logo-icon {
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease !important;
+}
+
+/* Action buttons micro-scale */
+.nav-action-btn {
+  transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.nav-action-btn:hover {
+  transform: translateY(-2px) scale(1.04) !important;
+  box-shadow: 0 6px 18px rgba(136, 7, 55, 0.12) !important;
+}
+
+.nav-action-btn:active {
+  transform: scale(0.94) !important;
+}
+
+/* Badge bounce pulse khi thêm giỏ hàng */
+.cart-bounce-pulse {
+  animation: cartBadgePop 0.38s var(--ease-spring) both !important;
+}
+
+@keyframes cartBadgePop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.32) rotate(-5deg); }
+  75% { transform: scale(0.94) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Badge bounce pop khi thả tim yêu thích */
+.heart-bounce-pop {
+  animation: heartBadgePop 0.42s var(--ease-spring) both !important;
+}
+
+@keyframes heartBadgePop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.42) rotate(-8deg); }
+  70% { transform: scale(0.92) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Micro floating spark feedback khi thêm giỏ hàng / thả tim */
+.micro-floating-spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  animation: sparkRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes sparkRise {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(0, -22px, 0) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -42px, 0) scale(1.05);
+  }
+}
+
+/* =============================================================================
+   TACTILE SPRING PRESS ON CLICKS & INTERACTIVE ELEMENTS
+   Phản hồi xúc giác cơ học với lò xo vật lý khi click/touch (0% layout reflow)
+   ============================================================================= */
+.btn,
+.btn-primary,
+.btn-quick-add,
+.btn-checkout,
+.segmented-btn,
+.nav-action-btn,
+.dock-btn,
+.topbar-btn,
+.btn-bento-action,
+.btn-wishlist-toggle,
+.chip-pill,
+.fridge-item-label,
+.addon-checkbox-card,
+button {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.2s ease,
+              background-color 0.16s ease,
+              border-color 0.16s ease !important;
+}
+
+.btn:active,
+.btn-primary:active,
+.btn-quick-add:active,
+.btn-checkout:active,
+.segmented-btn:active,
+.nav-action-btn:active,
+.dock-btn:active,
+.topbar-btn:active,
+.btn-bento-action:active,
+.btn-wishlist-toggle:active,
+.chip-pill:active,
+.fridge-item-label:active,
+.addon-checkbox-card:active,
+button:active {
+  transform: scale(0.95) translateY(1px) !important;
+  transition: transform 60ms cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+/* =============================================================================
+   4. HERO SECTION CINEMATIC STAGGER (NHỊP ĐIỆU CAO CẤP)
+   ============================================================================= */
+.hero-spatial-section .hero-capsule-tag {
+  animation: heroStaggerReveal 0.42s var(--ease-cinematic) 0.04s both;
+}
+
+.hero-spatial-section .hero-main-title {
+  animation: heroStaggerReveal 0.46s var(--ease-cinematic) 0.10s both;
+}
+
+.hero-spatial-section .hero-description {
+  animation: heroStaggerReveal 0.46s var(--ease-cinematic) 0.16s both;
+}
+
+.hero-spatial-section .btn {
+  animation: heroStaggerReveal 0.44s var(--ease-cinematic) 0.22s both;
+}
+
+.hero-spatial-section .hero-search-chips {
+  animation: heroStaggerReveal 0.44s var(--ease-cinematic) 0.28s both;
+}
+
+.hero-spatial-section .hero-metrics-row {
+  animation: heroStaggerReveal 0.48s var(--ease-cinematic) 0.34s both;
+}
+
+.hero-3d-showcase {
+  animation: heroShowcaseEntrance 0.55s var(--ease-cinematic) 0.12s both;
+  position: relative;
+}
+
+@keyframes heroStaggerReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroShowcaseEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hero-showcase-img {
+  transform: translateZ(0);
+}
+
+/* =============================================================================
+   4.1 FLOATING 3D GLASS BADGES — 100% GPU COMPOSITED TRANSLATE3D (60/120FPS)
+   Bồng bềnh vật lý tự nhiên, chu kỳ mượt 3.8s, lệch pha giữa 2 badge, 0% layout reflow
+   ============================================================================= */
+@keyframes floatingGlassFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.floating-glass-badge {
+  position: absolute !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease !important;
+}
+
+.badge-top-right {
+  position: absolute !important;
+  top: 20px !important;
+  right: 20px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 10 !important;
+  border-left: 3px solid var(--accent);
+}
+
+.badge-bottom-left {
+  position: absolute !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  right: 20px !important;
+  top: auto !important;
+  z-index: 10 !important;
+}
+
+.floating-glass-badge:hover {
+  transform: translate3d(0, -4px, 0) scale(1.02) !important;
+  box-shadow: 0 12px 28px rgba(136, 7, 55, 0.18) !important;
+}
+
+/* =============================================================================
+   5. HARDWARE-ACCELERATED SPOTLIGHT BORDER GLOW & PRODUCT CARDS
+   Thay thế hoàn toàn JS MicroTilt3D nặng nề bằng CSS Spotlight Border Glow 100% GPU
+   Dùng CSS variables (--mouse-x, --mouse-y) và radial-gradient cực mượt
+   ============================================================================= */
+.product-bento-card,
+.product-card {
+  position: relative !important;
+  isolation: isolate;
+  background: #FFFFFF;
+  border: 1px solid rgba(136, 7, 55, 0.08);
+  contain: layout style;
+  transition: transform 0.24s var(--ease-cinematic), box-shadow 0.24s var(--ease-cinematic), border-color 0.2s ease !important;
+}
+
+/* Spotlight Border Glow Layer (100% GPU Hardware Accelerated via Radial Gradient) */
+.product-bento-card::before,
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    280px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(227, 11, 92, 0.55) 0%,
+    rgba(136, 7, 55, 0.22) 45%,
+    transparent 80%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 4;
+}
+
+/* Subtle Interior Spotlight Ambient Glow */
+.product-bento-card::after,
+.product-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(227, 11, 92, 0.045) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.product-bento-card:hover::before,
+.product-card:hover::before,
+.product-bento-card:hover::after,
+.product-card:hover::after {
+  opacity: 1;
+}
+
+.product-bento-card:hover,
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px -6px rgba(136, 7, 55, 0.12), 0 6px 16px rgba(45, 2, 18, 0.05) !important;
+  border-color: rgba(227, 11, 92, 0.28) !important;
+}
+
+.product-thumb-wrap img {
+  transition: transform 0.4s var(--ease-cinematic) !important;
+}
+
+.product-bento-card:hover .product-thumb-wrap img,
+.product-card:hover .product-thumb-wrap img {
+  transform: scale(1.05) !important;
+}
+
+/* Quick add button */
+.btn-quick-add {
+  transition: transform 0.16s var(--ease-spring), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+
+.btn-quick-add:hover {
+  transform: translateY(-1.5px) scale(1.02);
+}
+
+.btn-quick-add:active {
+  transform: scale(0.96);
+}
+
+/* Search Chips Pills */
+.chip-pill {
+  transition: transform 0.16s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+
+.chip-pill:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: rgba(227, 11, 92, 0.08) !important;
+  border-color: rgba(227, 11, 92, 0.3) !important;
+  color: #880737 !important;
+}
+
+.chip-pill:active {
+  transform: scale(0.95);
+}
+
+/* =============================================================================
+   STAGGERED WATERFALL ENTRANCE FOR PRODUCT CARDS
+   Xuất hiện thác nước nhịp nhàng, 100% GPU composited translateY + scale
+   ============================================================================= */
+@keyframes cardWaterfallEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.product-bento-card,
+.product-card {
+  animation: cardWaterfallEntrance 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.product-bento-card:nth-child(1), .product-card:nth-child(1) { animation-delay: 0.04s; }
+.product-bento-card:nth-child(2), .product-card:nth-child(2) { animation-delay: 0.08s; }
+.product-bento-card:nth-child(3), .product-card:nth-child(3) { animation-delay: 0.12s; }
+.product-bento-card:nth-child(4), .product-card:nth-child(4) { animation-delay: 0.16s; }
+.product-bento-card:nth-child(5), .product-card:nth-child(5) { animation-delay: 0.20s; }
+.product-bento-card:nth-child(6), .product-card:nth-child(6) { animation-delay: 0.24s; }
+.product-bento-card:nth-child(7), .product-card:nth-child(7) { animation-delay: 0.28s; }
+.product-bento-card:nth-child(8), .product-card:nth-child(8) { animation-delay: 0.32s; }
+.product-bento-card:nth-child(9), .product-card:nth-child(9) { animation-delay: 0.36s; }
+.product-bento-card:nth-child(10), .product-card:nth-child(10) { animation-delay: 0.40s; }
+.product-bento-card:nth-child(11), .product-card:nth-child(11) { animation-delay: 0.44s; }
+.product-bento-card:nth-child(12), .product-card:nth-child(12) { animation-delay: 0.48s; }
+
+/* =============================================================================
+   LUXURY SILK SHIMMER SWEEP ON CTA BUTTONS & FOOD BADGES
+   Dải lụa sáng quét ngang mượt mà, 100% GPU Compositor, 0 layout reflow
+   ============================================================================= */
+.btn-primary,
+.btn-checkout,
+.btn-quick-add,
+.btn-cockpit-submit {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.btn-checkout::after,
+.btn-quick-add::after,
+.btn-cockpit-submit::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.25) 45%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.25) 55%,
+    transparent 100%
+  );
+  transform: translateX(-180%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover::after,
+.btn-checkout:hover::after,
+.btn-quick-add:hover::after,
+.btn-cockpit-submit:hover::after {
+  transform: translateX(280%) skewX(-20deg);
+}
+
+/* Silk Shimmer Sweep cho Food Badges: Floating Glass Badge & Product Frosted Badge */
+.product-frosted-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-glass-badge {
+  position: absolute !important;
+  overflow: hidden;
+}
+
+.floating-glass-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 45%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.35) 55%,
+    transparent 100%
+  );
+  transform: translateX(-180%) skewX(-22deg);
+  pointer-events: none;
+  z-index: 2;
+  animation: badgeSilkShimmerSweep 6s cubic-bezier(0.4, 0, 0.2, 1) 1;
+}
+
+@keyframes badgeSilkShimmerSweep {
+  0%, 65% {
+    transform: translateX(-180%) skewX(-22deg);
+  }
+  85%, 100% {
+    transform: translateX(280%) skewX(-22deg);
+  }
+}
+
+/* =============================================================================
+   6. TỦ LẠNH AI (FRIDGE.PHP) MOTION
+   ============================================================================= */
+.fridge-item-label {
+  transition: transform 0.16s var(--ease-spring), border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.fridge-item-label:hover {
+  transform: translateY(-2px);
+  border-color: rgba(227, 11, 92, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(227, 11, 92, 0.08);
+}
+
+.fridge-item-label.is-selected {
+  background: #FFF1F4 !important;
+  border-color: #E30B5C !important;
+  transform: scale(1.02);
+  box-shadow: 0 4px 14px rgba(227, 11, 92, 0.15);
+}
+
+.selected-tray-tag {
+  animation: trayTagPop 0.2s var(--ease-spring) both;
+}
+
+@keyframes trayTagPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.dish-slot-card {
+  animation: dishSlotEnter 0.32s var(--ease-cinematic) both;
+}
+
+@keyframes dishSlotEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================================================================
+   7. MODAL, DRAWER & FLOATING CHEF CINEMATIC SPRING (NO REFLOW)
+   ============================================================================= */
+.mobile-drawer-overlay {
+  transition: opacity 0.24s var(--ease-cinematic), visibility 0.24s !important;
+}
+
+.mobile-drawer-content {
+  transition: transform 0.28s var(--ease-cinematic) !important;
+}
+
+.cmd-palette-backdrop {
+  transition: opacity 0.2s var(--ease-cinematic), visibility 0.2s !important;
+}
+
+.cmd-palette-box {
+  transition: transform 0.24s var(--ease-spring), opacity 0.2s ease !important;
+}
+
+.ai-chatbox-modal {
+  transition: transform 0.26s var(--ease-spring), opacity 0.22s ease, visibility 0.26s !important;
+}
+
+/* Floating AI Chef: Morphing mượt mà (thu tròn 52px khi cuộn xuống và mở rộng 204px khi cuộn lên/hover) */
+.btn-chef-trigger {
+  contain: layout style;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              min-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              gap 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.24s var(--ease-spring),
+              box-shadow 0.24s ease,
+              background-color 0.22s ease,
+              border-color 0.22s ease !important;
+  will-change: width, transform !important;
+}
+
+.btn-chef-trigger .chef-label,
+.btn-chef-trigger .chef-dot {
+  transition: opacity 0.25s ease,
+              max-width 0.35s var(--ease-cinematic),
+              transform 0.25s ease !important;
+}
+
+.btn-chef-trigger.is-compact {
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              min-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              gap 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.24s var(--ease-spring),
+              box-shadow 0.24s ease,
+              background-color 0.22s ease,
+              border-color 0.22s ease !important;
+}
+
+/* 17. ELASTIC ISLAND MORPHING: BẢO TỒN CHẤM HỒNG RADAR & NGÔI SAO KHI THU TRÒN 52PX */
+.btn-chef-trigger.is-compact .chef-dot {
+  position: absolute !important;
+  top: 7px !important;
+  right: 7px !important;
+  width: 9px !important;
+  height: 9px !important;
+  max-width: 9px !important;
+  opacity: 1 !important;
+  margin: 0 !important;
+  pointer-events: auto !important;
+  display: block !important;
+  z-index: 5 !important;
+  animation: chefDotPing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+.btn-chef-trigger.is-compact .chef-icon {
+  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.btn-chef-trigger.is-compact .chef-icon svg {
+  animation: chefSparkleTwinkle 2.8s ease-in-out infinite !important;
+}
+
+.btn-chef-trigger:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 36px rgba(227, 11, 92, 0.45) !important;
+}
+
+/* HIỆU ỨNG ICON NGÔI SAO AI LẤP LÁNH (SPARKLE / TWINKLE) */
+@keyframes chefSparkleTwinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 2px rgba(227, 11, 92, 0.4));
+  }
+  50% {
+    transform: scale(1.15) rotate(6deg);
+    filter: drop-shadow(0 0 8px rgba(227, 11, 92, 0.9)) drop-shadow(0 0 12px rgba(255, 46, 121, 0.5));
+  }
+}
+
+.chef-icon svg {
+  display: block;
+  animation: chefSparkleTwinkle 2.8s ease-in-out infinite !important;
+  transform-origin: center;
+}
+
+.btn-chef-trigger:hover .chef-icon svg {
+  animation-duration: 1.4s !important;
+}
+
+/* HIỆU ỨNG CHẤM TRÒN PHÁT SÁNG / PULSE (PING GLOW RADAR) */
+@keyframes chefDotPing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(227, 11, 92, 0.85);
+    transform: scale(0.95);
+  }
+  65% {
+    box-shadow: 0 0 0 9px rgba(227, 11, 92, 0);
+    transform: scale(1.05);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(227, 11, 92, 0);
+    transform: scale(0.95);
+  }
+}
+
+.chef-dot,
+.pulse-green-dot {
+  animation: chefDotPing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+/* Cart Toast */
+.cart-toast {
+  animation: toastSpringIn 0.3s var(--ease-spring) both;
+}
+
+@keyframes toastSpringIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =============================================================================
+   8. ADMIN DASHBOARD MOTION & TABLE FLASH
+   ============================================================================= */
+.admin-sidebar .nav-item,
+.admin-sidebar .nav-item:hover,
+.admin-sidebar .nav-item:focus,
+.admin-sidebar .nav-item:focus-visible,
+.admin-sidebar .nav-item:active,
+.admin-sidebar .nav-item.active {
+  transition: background-color 0.16s ease, color 0.16s ease !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.data-table tr {
+  transition: background-color 0.15s ease;
+}
+
+.data-table tr:hover td {
+  background-color: #FFF5F8 !important;
+}
+
+/* Dòng bảng được highlight flash màu ruby xác nhận thành công */
+.flash-row-updated td {
+  animation: rubyRowFlash 0.75s var(--ease-cinematic) both !important;
+}
+
+@keyframes rubyRowFlash {
+  0% {
+    background-color: rgba(227, 11, 92, 0.25) !important;
+  }
+  100% {
+    background-color: transparent !important;
+  }
+}
+
+.admin-kpi-card,
+.stat-card-bento {
+  transition: transform 0.22s var(--ease-cinematic), box-shadow 0.22s var(--ease-cinematic), border-color 0.18s ease !important;
+}
+
+.admin-kpi-card:hover,
+.stat-card-bento:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(45, 2, 18, 0.08) !important;
+  border-color: rgba(227, 11, 92, 0.3) !important;
+}
+
+/* =============================================================================
+   8.1 LUXURY MOTION SUITE (28 ELITE GPU-COMPOSITED ANIMATIONS)
+   Zero Layout Reflows · 60-120 FPS Locked · Hardware-Accelerated Transforms
+   Auto-Paused When Offscreen via IntersectionObserver
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. PARABOLIC FLIGHT TO CART & ABSORPTION REBOUND
+   ----------------------------------------------------------------------------- */
+.fly-to-cart-particle {
+  position: fixed;
+  z-index: 9999999;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 28px rgba(227, 11, 92, 0.45), 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 2px solid #FFFFFF;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+.cart-absorb-snap {
+  animation: cartAbsorbSpring 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+}
+
+@keyframes cartAbsorbSpring {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35) rotate(-6deg); }
+  65% { transform: scale(0.92) rotate(3deg); }
+  85% { transform: scale(1.08) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.cart-impact-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #E30B5C;
+  transform: translate(-50%, -50%) scale(0.5);
+  pointer-events: none;
+  animation: cartRingBurst 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cartRingBurst {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+}
+
+/* -----------------------------------------------------------------------------
+   2. MECHANICAL ODOMETER & SMOOTH NUMERIC ROLLER (SHARP, STABLE, 0% CLIPPING)
+   ----------------------------------------------------------------------------- */
+.odometer-reel-container,
+.odometer-display-val {
+  display: inline-block !important;
+  vertical-align: baseline !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  height: auto !important;
+  line-height: inherit !important;
+  overflow: visible !important;
+}
+
+.station-stat-val,
+#trayCaloVal,
+#trayPriceVal {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  height: auto !important;
+  line-height: 1.25 !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+}
+
+/* -----------------------------------------------------------------------------
+   3. TACTILE SPRING PRESS (PHYSICS-BASED ELASTIC REBOUND)
+   ----------------------------------------------------------------------------- */
+.tactile-spring-press,
+.btn,
+.btn-primary,
+.btn-outline,
+.btn-quick-add,
+.btn-checkout,
+.segmented-btn,
+.nav-action-btn,
+.dock-btn,
+.topbar-btn,
+.btn-bento-action,
+.btn-wishlist-toggle,
+.chip-pill,
+.fridge-item-label,
+.addon-checkbox-card,
+.admin-action-btn,
+.btn-slot-swap,
+.btn-cockpit-submit,
+button {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.2s ease,
+              background-color 0.16s ease,
+              border-color 0.16s ease !important;
+}
+
+.tactile-spring-press:active,
+.btn:active,
+.btn-primary:active,
+.btn-quick-add:active,
+.btn-checkout:active,
+.segmented-btn:active,
+.dock-btn:active,
+.nav-action-btn:active,
+.chip-pill:active,
+.fridge-item-label:active,
+.btn-slot-swap:active,
+button:active {
+  transform: scale(0.955) translateY(1.5px) !important;
+  transition: transform 55ms cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+/* -----------------------------------------------------------------------------
+   4. QUANTITY POP & RIPPLE RING
+   ----------------------------------------------------------------------------- */
+.quantity-pop {
+  animation: qtyPopBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+}
+
+@keyframes qtyPopBounce {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); color: #E30B5C; }
+  100% { transform: scale(1); }
+}
+
+.quantity-ripple-host {
+  position: relative;
+  overflow: visible;
+}
+
+.quantity-ripple-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.6);
+  border: 2px solid rgba(227, 11, 92, 0.7);
+  animation: qtyRippleExpand 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes qtyRippleExpand {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+
+/* -----------------------------------------------------------------------------
+   5. SEARCH OPTICAL EXPANSION & FOCUS BEAM
+   ----------------------------------------------------------------------------- */
+.search-optical-wrap {
+  position: relative;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+.search-optical-wrap:focus-within {
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(136, 7, 55, 0.12);
+}
+
+.search-focus-beam {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(90deg, #880737, #E30B5C, #FFD700, #E30B5C, #880737);
+  background-size: 300% 100%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 3;
+}
+
+.search-optical-wrap:focus-within .search-focus-beam {
+  opacity: 1;
+  animation: beamRunHorizontal 2.4s linear infinite;
+}
+
+@keyframes beamRunHorizontal {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* -----------------------------------------------------------------------------
+   6. BADGE ALIGNMENT (STEADY, NO DISTRACTING INFINITE BOBBING)
+   ----------------------------------------------------------------------------- */
+.floating-badge-levitate,
+.badge-levitation,
+.cart-badge-count,
+.dock-badge,
+.cart-badge-num,
+#headerCartCount,
+#headerWishlistCount,
+#dockCartCount {
+  align-items: center;
+  justify-content: center;
+  animation: none !important;
+}
+
+@keyframes badgeLevitateSine {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -1.5px, 0); }
+}
+
+/* -----------------------------------------------------------------------------
+   7. QUICK DRAWER MAGNETIC SNAP (20PX MAGNETIC BRAKE LOCK)
+   ----------------------------------------------------------------------------- */
+.drawer-magnetic-snap,
+.mobile-drawer-content,
+.cmd-palette-box,
+.cart-dropdown-menu {
+  transition: transform 0.38s cubic-bezier(0.25, 1.35, 0.5, 1), opacity 0.24s ease !important;
+  will-change: transform, opacity;
+}
+
+/* -----------------------------------------------------------------------------
+   8. CARD DECK SHUFFLE (3D POKER FLUTTER FOR COCKPIT DISH CARDS)
+   ----------------------------------------------------------------------------- */
+.card-shuffle-0 {
+  animation: shuffleCardLeft 0.52s cubic-bezier(0.34, 1.4, 0.64, 1) both !important;
+}
+
+.card-shuffle-1 {
+  animation: shuffleCardCenter 0.52s cubic-bezier(0.34, 1.4, 0.64, 1) both !important;
+}
+
+.card-shuffle-2 {
+  animation: shuffleCardRight 0.52s cubic-bezier(0.34, 1.4, 0.64, 1) both !important;
+}
+
+.card-shuffle-3 {
+  animation: shuffleCardFarRight 0.52s cubic-bezier(0.34, 1.4, 0.64, 1) both !important;
+}
+
+@keyframes shuffleCardLeft {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  35% { transform: translate3d(-24px, -8px, 0) rotate(-6deg) scale(0.96); }
+  70% { transform: translate3d(6px, 2px, 0) rotate(1deg) scale(1.02); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes shuffleCardCenter {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  35% { transform: translate3d(0, -14px, 0) scale(1.06); }
+  70% { transform: translate3d(0, 2px, 0) scale(0.98); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes shuffleCardRight {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  35% { transform: translate3d(24px, -8px, 0) rotate(6deg) scale(0.96); }
+  70% { transform: translate3d(-6px, 2px, 0) rotate(-1deg) scale(1.02); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes shuffleCardFarRight {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  35% { transform: translate3d(36px, -10px, 0) rotate(8deg) scale(0.94); }
+  70% { transform: translate3d(-8px, 2px, 0) rotate(-1.5deg) scale(1.01); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+/* -----------------------------------------------------------------------------
+   9. BORDER BEAM (HIGH-PRECISION LUMINOUS RUNNER)
+   ----------------------------------------------------------------------------- */
+.border-beam-box {
+  position: relative !important;
+  border: 1.5px solid rgba(227, 11, 92, 0.3) !important;
+  box-shadow: 0 4px 20px rgba(136, 7, 55, 0.15) !important;
+}
+
+.border-beam-runner {
+  display: none !important;
+}
+
+/* -----------------------------------------------------------------------------
+   10. STAGGERED WATERFALL ENTRANCE (TABLE ROWS & DYNAMIC LISTS)
+   ----------------------------------------------------------------------------- */
+.waterfall-stagger,
+.data-table tbody tr.is-staggered,
+.dashboard-orders-table tbody tr.is-staggered,
+.admin-orders-table tbody tr.is-staggered {
+  animation: waterfallRowEntrance 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger-idx, 0) * 24ms);
+}
+
+.data-table tbody tr:nth-child(1) { --stagger-idx: 1; }
+.data-table tbody tr:nth-child(2) { --stagger-idx: 2; }
+.data-table tbody tr:nth-child(3) { --stagger-idx: 3; }
+.data-table tbody tr:nth-child(4) { --stagger-idx: 4; }
+.data-table tbody tr:nth-child(5) { --stagger-idx: 5; }
+.data-table tbody tr:nth-child(6) { --stagger-idx: 6; }
+.data-table tbody tr:nth-child(7) { --stagger-idx: 7; }
+.data-table tbody tr:nth-child(8) { --stagger-idx: 8; }
+.data-table tbody tr:nth-child(9) { --stagger-idx: 9; }
+.data-table tbody tr:nth-child(10) { --stagger-idx: 10; }
+.data-table tbody tr:nth-child(11) { --stagger-idx: 11; }
+.data-table tbody tr:nth-child(12) { --stagger-idx: 12; }
+
+@keyframes waterfallRowEntrance {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   11. LIQUID SILK SKELETON (RUBY LIQUID METAL FLOW - CHỈ DÙNG CHO SKELETON LÚC LOAD)
+   ----------------------------------------------------------------------------- */
+.skeleton-liquid-silk,
+.is-loading-skeleton,
+.is-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #F1F5F9;
+  border-radius: 8px;
+}
+
+.skeleton-liquid-silk::after,
+.is-loading-skeleton::after,
+.is-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(227, 11, 92, 0.08) 35%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(227, 11, 92, 0.08) 65%,
+    transparent 100%
+  );
+  transform: translate3d(-100%, 0, 0);
+  animation: liquidSilkSweep 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Triệt tiêu hoàn toàn bóng loáng trên ảnh sản phẩm sau khi đã tải/hiển thị */
+.product-thumb-wrap::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+
+@keyframes liquidSilkSweep {
+  100% { transform: translate3d(100%, 0, 0); }
+}
+
+/* -----------------------------------------------------------------------------
+   12. CALORIE FLAME & ENERGY PULSE (2.5S BIOLOGICAL SINE BREATH)
+   ----------------------------------------------------------------------------- */
+.calorie-flame-pulse,
+.energy-breath-glow,
+.dish-slot-meta span,
+.badge-eatclean,
+.badge-calo,
+.nutrition-pill,
+#trayCaloVal,
+.weekly-badge-day {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@keyframes caloriePulseSine {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 1px rgba(227, 11, 92, 0.2));
+  }
+  50% {
+    transform: scale(1.055);
+    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.45));
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   13. GLASS SPECULAR SWEEP ON SCROLL (NON-COLLIDING ON THUMB WRAP)
+   ----------------------------------------------------------------------------- */
+.glass-specular-sweep .product-thumb-wrap,
+.glass-specular-sweep.has-specular-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-specular-sweep .product-thumb-wrap::after,
+.glass-specular-runner {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 220%;
+  height: 220%;
+  background: linear-gradient(
+    135deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 58%
+  );
+  transform: translate3d(-100%, -100%, 0);
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.glass-specular-sweep.is-sweeping .product-thumb-wrap::after,
+.glass-specular-runner.is-sweeping {
+  transform: translate3d(100%, 100%, 0);
+}
+
+/* -----------------------------------------------------------------------------
+   14. LAYERED 2.5D MICRO-PARALLAX (3-TIER FOOD SHOWCASE & BADGES)
+   ----------------------------------------------------------------------------- */
+.micro-parallax-container,
+.hero-3d-showcase {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.parallax-layer-back,
+.hero-3d-showcase .parallax-layer-back {
+  transform: translate3d(0, calc(var(--parallax-y, 0px) * 0.35), 0);
+  transition: transform 0.12s ease-out;
+}
+
+.parallax-layer-mid,
+.hero-3d-showcase .parallax-layer-mid {
+  transform: translate3d(0, calc(var(--parallax-y, 0px) * 0.75), 0);
+  transition: transform 0.12s ease-out;
+}
+
+.parallax-layer-fore,
+.hero-3d-showcase .parallax-layer-fore {
+  transform: translate3d(0, calc(var(--parallax-y, 0px) * 1.35), 0);
+  transition: transform 0.12s ease-out;
+}
+
+/* -----------------------------------------------------------------------------
+   15. ADAPTIVE AMBIENT COLOR CAST (HIGH-CONTRAST PRESERVING BASE GRADIENTS)
+   ----------------------------------------------------------------------------- */
+.ambient-color-cast {
+  transition: background 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+
+.ambient-cast-mom {
+  background: radial-gradient(ellipse at 50% 30%, rgba(245, 158, 11, 0.28) 0%, transparent 70%),
+              linear-gradient(145deg, #2D0212 0%, #5B0425 100%) !important;
+}
+
+.ambient-cast-healthy {
+  background: radial-gradient(ellipse at 50% 30%, rgba(16, 185, 129, 0.28) 0%, transparent 70%),
+              linear-gradient(145deg, #063327 0%, #174235 50%, #2D0212 100%) !important;
+}
+
+.ambient-cast-hotpot {
+  background: radial-gradient(ellipse at 50% 30%, rgba(227, 11, 92, 0.35) 0%, transparent 70%),
+              linear-gradient(145deg, #420216 0%, #68052B 100%) !important;
+}
+
+.ambient-cast-express {
+  background: radial-gradient(ellipse at 50% 30%, rgba(6, 182, 212, 0.28) 0%, transparent 70%),
+              linear-gradient(145deg, #08293B 0%, #164057 50%, #2D0212 100%) !important;
+}
+
+.ambient-cast-express {
+  background: radial-gradient(ellipse at 50% 50%, rgba(6, 182, 212, 0.18) 0%, transparent 70%) !important;
+}
+
+/* -----------------------------------------------------------------------------
+   18. STATUS MORPHING PILL
+   ----------------------------------------------------------------------------- */
+.status-morphing-pill,
+.badge-status,
+.order-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: transform 0.32s cubic-bezier(0.34, 1.4, 0.64, 1),
+              background-color 0.25s ease,
+              border-color 0.25s ease,
+              color 0.25s ease,
+              box-shadow 0.25s ease !important;
+}
+
+.status-morph-pulse {
+  animation: statusPillPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes statusPillPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+/* -----------------------------------------------------------------------------
+   19. BREATHING ORGANIC RADAR DOT (MULTIPLE CONCENTRIC WAVES)
+   ----------------------------------------------------------------------------- */
+.radar-dot-organic,
+.live-sync-indicator-dot {
+  position: relative;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #E30B5C;
+  color: #E30B5C;
+}
+
+.radar-dot-organic.emerald {
+  background: #10B981 !important;
+  color: #10B981 !important;
+}
+
+.radar-dot-organic::before,
+.radar-dot-organic::after,
+.live-sync-indicator-dot::before,
+.live-sync-indicator-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  animation: radarWaveExpand 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radar-dot-organic::after,
+.live-sync-indicator-dot::after {
+  animation-delay: 1.2s;
+}
+
+@keyframes radarWaveExpand {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  60% { opacity: 0.35; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* Triệt tiêu triệt để sóng radar khi đơn hàng đã giao thành công hoặc đã hủy */
+.status-solid-dot {
+  position: relative;
+  display: inline-block !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+.status-solid-dot::before,
+.status-solid-dot::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+  border: none !important;
+}
+
+/* Đã giao thành công / Hoàn tất: Chấm tròn tĩnh đặc màu #059669, triệt tiêu 100% sóng radar */
+.status-morphing-pill.is-delivered span:first-child,
+.status-morphing-pill.is-delivered .status-solid-dot,
+.status-morphing-pill.is-delivered .radar-dot-organic {
+  position: relative;
+  display: inline-block !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background-color: #059669 !important;
+  color: #059669 !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+.status-morphing-pill.is-delivered span:first-child::before,
+.status-morphing-pill.is-delivered span:first-child::after,
+.status-morphing-pill.is-delivered .status-solid-dot::before,
+.status-morphing-pill.is-delivered .status-solid-dot::after,
+.status-morphing-pill.is-delivered .radar-dot-organic::before,
+.status-morphing-pill.is-delivered .radar-dot-organic::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+  border: none !important;
+}
+
+/* Đơn đã hủy: Chấm tròn tĩnh đặc màu đỏ #DC2626 */
+.status-morphing-pill.is-cancelled span:first-child,
+.status-morphing-pill.is-cancelled .status-solid-dot {
+  position: relative;
+  display: inline-block !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background-color: #DC2626 !important;
+  color: #DC2626 !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+.status-morphing-pill.is-cancelled span:first-child::before,
+.status-morphing-pill.is-cancelled span:first-child::after,
+.status-morphing-pill.is-cancelled .status-solid-dot::before,
+.status-morphing-pill.is-cancelled .status-solid-dot::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+  border: none !important;
+}
+
+/* -----------------------------------------------------------------------------
+   20. DYNAMIC ISLAND CAPSULE NOTIFICATION
+   ----------------------------------------------------------------------------- */
+.dynamic-island-capsule {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translate3d(-50%, -90px, 0) scale(0.85);
+  background: rgba(45, 2, 18, 0.94);
+  color: #FFFFFF;
+  border: 1px solid rgba(227, 11, 92, 0.35);
+  box-shadow: 0 16px 36px rgba(45, 2, 18, 0.35), 0 0 20px rgba(227, 11, 92, 0.25);
+  border-radius: 9999px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 9999999;
+  pointer-events: auto;
+  opacity: 0;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.dynamic-island-capsule.is-active {
+  transform: translate3d(-50%, 0, 0) scale(1);
+  opacity: 1;
+}
+
+.dynamic-island-capsule.is-leaving {
+  transform: translate3d(-50%, -90px, 0) scale(0.85);
+  opacity: 0;
+}
+
+/* -----------------------------------------------------------------------------
+   21. LIQUID METABALL FLUID (AI CHEF THINKING DEFORMATION)
+   ----------------------------------------------------------------------------- */
+.ai-metaball-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+}
+
+.metaball-drop {
+  width: 10px;
+  height: 10px;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  background: linear-gradient(135deg, #880737, #E30B5C);
+  animation: metaballFluidMorph 2.2s ease-in-out infinite alternate;
+  will-change: border-radius, transform;
+}
+
+.metaball-drop:nth-child(2) {
+  animation-delay: -0.7s;
+  background: linear-gradient(135deg, #E30B5C, #FF2E79);
+}
+
+.metaball-drop:nth-child(3) {
+  animation-delay: -1.4s;
+  background: linear-gradient(135deg, #059669, #10B981);
+}
+
+@keyframes metaballFluidMorph {
+  0% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: scale(0.9) rotate(0deg);
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    transform: scale(1.15) rotate(180deg);
+  }
+  100% {
+    border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
+    transform: scale(0.95) rotate(360deg);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   22. STROKE-DASH CHECKMARK (PRECISION CALLIGRAPHY CHECK)
+   ----------------------------------------------------------------------------- */
+.stroke-dash-checkmark {
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2.5;
+  stroke: #10B981;
+  fill: none;
+  animation: checkmarkStrokeCircle 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark-check,
+.stroke-dash-checkmark polyline,
+.stroke-dash-checkmark path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke-width: 3.2;
+  stroke: #10B981;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  animation: checkmarkStrokeCheck 0.38s cubic-bezier(0.65, 0, 0.45, 1) 0.15s forwards;
+}
+
+@keyframes checkmarkStrokeCircle {
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes checkmarkStrokeCheck {
+  100% { stroke-dashoffset: 0; }
+}
+
+/* -----------------------------------------------------------------------------
+   23. THERMAL RECEIPT SLIDE & TEAR (AUTHENTIC KITCHEN INVOICE)
+   ----------------------------------------------------------------------------- */
+.thermal-receipt-wrap {
+  position: relative;
+  background: #FFFDF9;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  font-family: 'Courier New', Courier, monospace;
+  animation: receiptFeedSlide 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
+@keyframes receiptFeedSlide {
+  0% {
+    transform: translate3d(0, -32px, 0) scaleY(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+    opacity: 1;
+  }
+}
+
+.thermal-receipt-tear {
+  height: 12px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #FFFDF9,
+    #FFFDF9 6px,
+    transparent 6px,
+    transparent 12px
+  ), repeating-linear-gradient(
+    45deg,
+    #FFFDF9,
+    #FFFDF9 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+/* -----------------------------------------------------------------------------
+   24. GOLD DUST BURST (24K CELEBRATORY SPARKS)
+   ----------------------------------------------------------------------------- */
+.gold-dust-flake {
+  position: fixed;
+  z-index: 99999999;
+  pointer-events: none;
+  border-radius: 50%;
+  animation: goldDustFly 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes goldDustFly {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--fly-x, 0px), var(--fly-y, 80px), 0) scale(0.2) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   25. NEON CIRCUIT STEPPER (CLEAN LUXURY STEPPER - NO RAINBOW GRADIENT SCAN)
+   ----------------------------------------------------------------------------- */
+.neon-circuit-stepper {
+  position: relative;
+}
+
+.circuit-line-pulse {
+  position: relative;
+}
+
+.circuit-line-pulse::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+
+/* -----------------------------------------------------------------------------
+   26. CSS GRID SPRING ACCORDION (0% LAYOUT JUMP HEIGHT MORPH)
+   ----------------------------------------------------------------------------- */
+.grid-spring-accordion,
+.mobile-accordion-collapse {
+  display: grid !important;
+  grid-template-rows: 0fr !important;
+  transition: grid-template-rows 0.38s cubic-bezier(0.34, 1.25, 0.64, 1), opacity 0.25s ease !important;
+  overflow: hidden !important;
+  will-change: grid-template-rows, opacity;
+}
+
+.grid-spring-accordion.is-open,
+.mobile-accordion-wrapper.is-open .mobile-accordion-collapse {
+  grid-template-rows: 1fr !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.grid-spring-content,
+.mobile-accordion-menu {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* -----------------------------------------------------------------------------
+   27. VOUCHER HOLE PUNCH & RUBY EMBOSSED STAMP
+   ----------------------------------------------------------------------------- */
+.voucher-ticket-punched {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px dashed rgba(227, 11, 92, 0.35);
+  border-radius: 12px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.voucher-ticket-punched::before,
+.voucher-ticket-punched::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #F8FAFC;
+  transform: translateY(-50%);
+  border: 1px solid rgba(227, 11, 92, 0.25);
+  z-index: 2;
+}
+
+.voucher-ticket-punched::before {
+  left: -10px;
+}
+
+.voucher-ticket-punched::after {
+  right: -10px;
+}
+
+.voucher-ruby-stamp {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 2px solid #880737;
+  color: #880737;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  transform: rotate(-7deg);
+  animation: stampImpactDrop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  box-shadow: 0 4px 12px rgba(136, 7, 55, 0.15);
+}
+
+@keyframes stampImpactDrop {
+  0% { transform: scale(2.4) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(0.9) rotate(-6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-7deg); opacity: 1; }
+}
+
+/* -----------------------------------------------------------------------------
+   28. SPATIAL MICRO-SOUND TOGGLE
+   ----------------------------------------------------------------------------- */
+.motion-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(136, 7, 55, 0.08);
+  border: 1px solid rgba(136, 7, 55, 0.15);
+  color: #880737;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background-color 0.18s ease;
+}
+
+.motion-sound-toggle:hover {
+  transform: scale(1.1);
+  background: rgba(136, 7, 55, 0.15);
+}
+
+.motion-sound-toggle.is-muted {
+  color: #94A3B8;
+  border-color: #CBD5E1;
+  background: #F1F5F9;
+}
+
+/* -----------------------------------------------------------------------------
+   OFF-SCREEN GPU THROTTLING (INTERSECTIONOBSERVER AUTOMATIC PAUSE)
+   ----------------------------------------------------------------------------- */
+.anim-paused-offscreen,
+.anim-paused-offscreen *,
+.anim-paused-offscreen::before,
+.anim-paused-offscreen::after,
+.is-offscreen,
+.is-offscreen * {
+  animation-play-state: paused !important;
+}
+
+/* =============================================================================
+   9. PREFERS-REDUCED-MOTION (TUÂN THỦ 100% ACCESSIBILITY & THIẾT BỊ YẾU)
+   ============================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  .floating-glass-badge,
+  .cinematic-progress-bar,
+  .hero-showcase-img,
+  .nav-morph-pill,
+  .page-cinematic-enter,
+  .page-is-leaving,
+  .btn-chef-trigger,
+  .btn-chef-trigger .chef-dot,
+  .btn-chef-trigger.is-thinking .chef-dot,
+  .product-thumb-wrap img:not(.is-loaded),
+  .cart-bounce-pulse,
+  .heart-bounce-pop,
+  .micro-floating-spark,
+  .dish-slot-card,
+  .selected-tray-tag,
+  .site-reveal,
+  .reveal-on-scroll,
+  .product-bento-card,
+  .product-card,
+  .btn-primary::after,
+  .btn-checkout::after,
+  .btn-quick-add::after,
+  .btn-cockpit-submit::after,
+  .floating-glass-badge::after,
+  .product-frosted-badge::after,
+  .fly-to-cart-particle,
+  .cart-absorb-snap,
+  .cart-impact-ring,
+  .odometer-digit-reel,
+  .quantity-pop,
+  .quantity-ripple-ring,
+  .search-focus-beam,
+  .card-shuffle-0,
+  .card-shuffle-1,
+  .card-shuffle-2,
+  .card-shuffle-3,
+  .border-beam-runner,
+  .waterfall-stagger,
+  .skeleton-liquid-silk::after,
+  .is-loading-skeleton::after,
+  .calorie-flame-pulse,
+  .energy-breath-glow,
+  .glass-specular-sweep::after,
+  .status-morph-pulse,
+  .radar-dot-organic::before,
+  .radar-dot-organic::after,
+  .dynamic-island-capsule,
+  .metaball-drop,
+  .checkmark-circle,
+  .checkmark-check,
+  .thermal-receipt-wrap,
+  .gold-dust-flake,
+  .circuit-line-pulse::after,
+  .grid-spring-accordion,
+  .voucher-ruby-stamp {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    will-change: auto !important;
+  }
+}

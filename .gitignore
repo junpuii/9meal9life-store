@@ -1,0 +1,33 @@
+# Secrets & environment
+.env
+.env.*
+server_ai/.env
+server_ai/.env.*
+!.env.example
+!server_ai/.env.example
+
+# Node dependencies
+node_modules/
+server_ai/node_modules/
+
+# Local DB dump containing personal test accounts (use csdl/schema_and_catalog.sql instead)
+csdl/csdl_9meal9life.sql
+
+# Personal payment QR image & thumbnails (kept locally only, never commit)
+images/vietqr_techcombank.*
+images/thumbs/vietqr_techcombank.*
+images/thumbs_sm/vietqr_techcombank.*
+
+# Local migration marker flags
+config/.schema_migrated_*
+
+# Logs, backups, IDE & OS files
+*.log
+*.bak
+*.tmp
+.vscode/
+.idea/
+.agent/
+.DS_Store
+Thumbs.db
+desktop.ini
