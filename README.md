@@ -20,10 +20,10 @@ Hệ thống thương mại điện tử thực phẩm tươi sạch & mâm cơm
 - Dashboard thống kê, quản lý sản phẩm, danh mục, đơn hàng, khách hàng, đánh giá, mã giảm giá, bài viết cẩm nang, phản hồi và nhật ký AI (`ai_logs.php`).
 
 ### Bảo mật tích hợp
-- **Biến môi trường tách riêng**: API key (`GROQ_API_KEY`, `GEMINI_API_KEY`) và mật khẩu SMTP nạp từ `.env` (không commit lên Git).
+- **Biến môi trường tách riêng**: API key (`GROQ_API_KEY`, `GEMINI_API_KEY`) và mật khẩu SMTP nạp từ `.env`.
 - **Security Headers & `.htaccess`**: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS khi chạy HTTPS; chặn truy cập trực tiếp vào `csdl/`, `config/`, `includes/`, `views/`, `server_ai/`, dotfiles và file `.sql/.env`.
 - **CSRF Protection & PDO Prepared Statements**: bảo vệ form/API khỏi CSRF và SQL Injection.
-- **Dữ liệu công khai sạch**: repo chỉ kèm `csdl/schema_and_catalog.sql` (cấu trúc 15 bảng + dữ liệu danh mục sản phẩm công khai, không kèm tài khoản hay đơn hàng thật).
+- **Dữ liệu mẫu**: repo kèm `csdl/schema_and_catalog.sql` gồm cấu trúc 15 bảng và danh mục 157 sản phẩm (không kèm sẵn tài khoản người dùng hay đơn hàng).
 
 ---
 
@@ -60,9 +60,9 @@ Hệ thống thương mại điện tử thực phẩm tươi sạch & mâm cơm
 ├── config/              # Kết nối CSDL, nạp .env, bảo trì schema
 ├── csdl/                # schema_and_catalog.sql (cấu trúc 15 bảng + danh mục sạch)
 ├── css/, js/, images/   # Tài nguyên giao diện & hình ảnh sản phẩm
-├── docs/screenshots/    # Ảnh chụp giao diện phục vụ README
+├── docs/screenshots/    # Ảnh chụp giao diện
 ├── includes/            # Hàm dùng chung & gửi mail SMTP
-├── server_ai/           # Dịch vụ Node.js/Express hỗ trợ Bếp Trưởng AI
+├── server_ai/           # Dịch vụ Node.js/Express hỗ trợ Bếp Trưởng AI (kèm .env.example)
 ├── views/               # Giao diện public & admin
 ├── .env.example         # Mẫu biến môi trường (PHP)
 └── *.php                # Các trang chính (index, products, fridge, blog, cart, admin...)
@@ -79,13 +79,11 @@ Hệ thống thương mại điện tử thực phẩm tươi sạch & mâm cơm
 2. **Import cơ sở dữ liệu:**
    - Bật Apache & MySQL trên XAMPP.
    - Mở `http://localhost/phpmyadmin`, tạo database **`csdl_9meal9life`** (`utf8mb4_unicode_ci`).
-   - Import file **`csdl/schema_and_catalog.sql`**.
-3. **Cấu hình biến môi trường (nếu dùng AI & gửi mail):**
-   - Copy `.env.example` → `.env` rồi điền `GROQ_API_KEY`, `SMTP_*`.
-   - Trong `server_ai/`: copy `.env.example` → `.env`, điền `GEMINI_API_KEY`, chạy `npm install` và `node server.js`.
+   - Import file **`csdl/schema_and_catalog.sql`**. *(File này không có sẵn dòng dữ liệu trong bảng `khachhang`; để truy cập `admin.php`, hãy đăng ký tài khoản rồi cấp quyền quản trị trong DB.)*
+3. **Cấu hình biến môi trường:**
+   - Copy `.env.example` → `.env` và điền `GROQ_API_KEY`, `SMTP_*`. Nếu khác mặc định XAMPP hoặc chạy production, cấu hình thêm `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `GEMINI_API_KEY`, `APP_ENV`, `APP_SECRET`.
+   - Trong `server_ai/`: copy `.env.example` → `.env`, điền `GEMINI_API_KEY`, chạy `npm install` rồi `node server.js` (mặc định port `5000`).
 4. **Mở trình duyệt:** `http://localhost/web_9meal9life/`
-
-> Lưu ý: Hệ thống dùng **PHP + MySQL + Node.js** nên không chạy trực tiếp trên GitHub Pages (chỉ hỗ trợ web tĩnh).
 
 ---
 
